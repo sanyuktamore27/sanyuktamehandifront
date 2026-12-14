@@ -1,0 +1,74 @@
+
+<div class="order-header">
+  <p class="order-small">✦ YOUR HISTORY ✦</p>
+  <h2>My <span>Previous Orders</span></h2>
+  <p class="order-sub">Tumhi book kelele sagle designs ithe disatil</p>
+</div>
+
+<!-- LOADING -->
+<div class="empty-orders" *ngIf="loading">
+  <p>Loading your previous orders...</p>
+</div>
+
+<!-- ERROR -->
+<div class="empty-orders" *ngIf="!loading && errorMessage">
+  <p>{{ errorMessage }}</p>
+</div>
+
+<!-- NO ORDERS -->
+<div class="empty-orders"
+     *ngIf="!loading && !errorMessage && orders.length === 0">
+  <h3>No Previous Orders Found</h3>
+  <p>Tumhi ajun kontahi design book kelela nahi.</p>
+</div>
+
+<!-- USER ORDERS -->
+<div class="order-grid"
+     *ngIf="!loading && !errorMessage && orders.length > 0">
+
+  <div class="order-card" *ngFor="let o of orders">
+
+    <div class="order-img-box">
+
+      <img
+        [src]="o.img || 'assets/no-image.png'"
+        [alt]="o.design"
+      >
+
+      <span class="cat-badge">
+        {{ o.category || 'Mehndi Design' }}
+      </span>
+
+    </div>
+
+    <div class="order-body">
+
+      <h3>{{ o.design }}</h3>
+
+      <p class="order-cat">
+        {{ o.date }}
+      </p>
+
+      <p class="order-cat" *ngIf="o.status">
+        Status: {{ o.status }}
+      </p>
+
+      <div class="price-row">
+
+        <p class="order-price">
+          {{ o.price?.toString().replace('₹', '') }} 
+        </p>
+
+        <button
+          class="again-btn"
+          (click)="bookAgain(o)">
+          Book Again →
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,98 @@
+.footer{
+  background: #1a1a1a; /* PARAT KALA - PHOTO NAKO */
+  color:#fff;
+  padding:45px 20px 0 20px;
+  font-family: sans-serif;
+}
+
+.footer-container{
+  display:flex;
+  flex-wrap:wrap;
+  gap:35px;
+  justify-content:space-between;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.footer-col{
+  flex:1;
+  min-width:250px;
+}
+
+/* AADVA LOGO - TULA HAVAY TASA */
+.footer-logo{
+  width: 230px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  border: none;
+  display: block;
+}
+
+.footer-about{
+  color:#ccc;
+  font-size:16px;
+  line-height:1.6;
+  margin:15px 0;
+}
+
+.social{
+  display:flex;
+  gap:12px;
+}
+
+.social a{
+  background:#7A1E3C;
+  color:#fff;
+  text-decoration:none;
+  padding:8px 18px;
+  border-radius:25px;
+  font-size:15px;
+  font-weight:700;
+}
+
+.footer-col h4{
+  font-size:21px;
+  color:#FF6B6B;
+  margin:0 0 18px 0;
+  font-weight:800;
+}
+
+.footer-col ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.footer-col ul li{
+  margin:11px 0;
+}
+
+.footer-col ul li a{
+  color:#ccc;
+  text-decoration:none;
+  font-size:17px;
+}
+
+.footer-col ul li a:hover{
+  color:#FF6B6B;
+}
+
+.footer-col p{
+  color:#ccc;
+  font-size:16px;
+  margin:8px 0;
+}
+
+.footer-bottom{
+  border-top:1px solid #444;
+  margin-top:30px;
+  padding:18px 0;
+  text-align:center;
+}
+
+.footer-bottom p{
+  color:#aaa;
+  font-size:14px;
+  margin:0;
+}

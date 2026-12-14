@@ -1,0 +1,73 @@
+
+<!-- LOGO SECTION -->
+<div class="top-header">
+  <a routerLink="/">
+    <img src="/logo.jpg" alt="Mehandi Logo" class="main-logo">
+  </a>
+
+  <h1 class="logo-text">Mehandi <span>Art</span></h1>
+  <p class="logo-tagline">Beautiful Designs For Every Occasion</p>
+</div>
+
+<!-- NAVBAR -->
+<nav class="main-navbar">
+  <div class="nav-links">
+
+    <a routerLink="/"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact:true}">
+      Home
+    </a>
+
+    <a routerLink="/mehandi-designs"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact:true}">
+      Mehandi Designs
+    </a>
+
+    <a routerLink="/latest-trending-designs"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact:true}">
+      Latest Trending Designs
+    </a>
+
+    <a routerLink="/packages"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact:true}">
+      Packages
+    </a>
+
+    <a routerLink="/about-us"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact:true}">
+      About Us
+    </a>
+
+    <a routerLink="/feedback"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact:true}">
+      Feedback
+    </a>
+
+    <a routerLink="/register"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact:true}"
+       class="register-btn">
+      Register
+    </a>
+
+    <a routerLink="/login"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact:true}"
+       class="login-btn">
+      Login
+    </a>
+
+  </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+<router-outlet></router-outlet>
+
+<!-- FOOTER -->
+<app-footer></app-footer>

@@ -1,0 +1,23 @@
+.register-page{display:grid; grid-template-columns:0.9fr 1.1fr; min-height:100vh; background:#fff8f5; font-family:'Poppins', sans-serif}
+.left{background:#3a1012; color:#fff; padding:40px; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:center}
+.logo{font-size:28px; font-weight:900; line-height:1; letter-spacing:2px} .logo span{font-size:11px; font-weight:400; letter-spacing:5px; color:#ffcf9d}
+.left h1{font-size:48px; font-weight:900; margin:30px 0 20px; line-height:0.9} .left h1 em{color:#ffcf9d; font-style:italic; font-family:serif}
+.left ul{list-style:none; padding:0; margin:0} .left li{margin:12px 0; color:#d6b89e; font-size:13px}
+.mehndi-art{position:absolute; right:-20px; bottom:-20px; font-size:180px; opacity:.08; color:#ffcf9d; transform:rotate(-20deg)}
+
+.right{display:grid; place-items:center; padding:20px}
+.form-card{background:#fff; border:1.5px solid #f5d5c0; border-radius:24px; padding:28px; width:100%; max-width:480px; box-shadow:0 20px 40px rgba(58,16,18,.1)}
+.form-card h2{margin:0; font-size:22px; font-weight:900; color:#2d1a0e} .sub{margin:4px 0 18px; font-size:12px; color:#8a6a54}
+
+.input-group{margin-bottom:12px; position:relative} .input-group label{font-size:11px; font-weight:800; color:#6b4a35; margin-bottom:4px; display:block; text-transform:uppercase; letter-spacing:.5px}
+.input-group input, .input-group select{width:100%; padding:11px 14px; border:1.5px solid #f0d5c0; border-radius:10px; background:#fffcf9; font-size:13px; outline:none}
+.input-group input:focus, .input-group select:focus{border-color:#b52a2a; background:#fff}
+.row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.pass span{position:absolute; right:12px; top:28px; cursor:pointer; font-size:14px}
+
+.btn-register{width:100%; background:#b52a2a; color:#fff; border:none; padding:13px; border-radius:12px; font-weight:800; font-size:14px; margin-top:8px; cursor:pointer; transition:.3s}
+.btn-register:hover{background:#2d1a0e; transform:translateY(-2px); box-shadow:0 8px 15px rgba(58,16,18,.2)}
+.login-link{text-align:center; margin-top:14px; font-size:12px; color:#7a5a44} .login-link a{color:#b52a2a; font-weight:800; text-decoration:none}
+.success-msg{margin-top:14px; background:#e8f8e8; color:#2d6a2d; padding:12px; border-radius:10px; font-size:12px; font-weight:700; text-align:center}
+
+@media(max-width:900px){.register-page{grid-template-columns:1fr} .left{padding:25px} .left h1{font-size:32px} .row{grid-template-columns:1fr}}

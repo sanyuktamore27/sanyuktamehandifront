@@ -1,0 +1,34 @@
+<div class="logout-wrapper">
+    <div class="logout-card">
+      <div class="avatar-circle">P</div>
+  
+      <p class="small-tag">✦ SEE YOU SOON ✦</p>
+      <h2>Logout Karaycha<br><span>Ka, {{ userName }}?</span></h2>
+      <p class="sub-text">Tumhi logout kelat tar tumhala parat login karava lagel.<br>Tumche orders ani designs safe rahtil.</p>
+  
+      <div class="user-info-box">
+        <div>
+          <b>{{ userName }}</b>
+          <p>{{ userPhone }}</p>
+        </div>
+        <span class="active-badge"><span class="dot"></span> Active</span>
+      </div>
+  
+      <div class="quick-links">
+        <button (click)="goToOrders()">📦 My Orders Bagha</button>
+        <button (click)="cancelLogout()">🏠 Home la Ja</button>
+      </div>
+  
+      <div class="btn-row" *ngIf="!isLoggingOut">
+        <button class="cancel-btn" (click)="cancelLogout()">Cancel</button>
+        <button class="logout-btn" (click)="confirmLogout()">Yes, Logout 🚪</button>
+      </div>
+  
+      <div class="logging-out" *ngIf="isLoggingOut">
+        <div class="spinner"></div>
+        <p>Logging Out... Bye Bye 👋</p>
+      </div>
+  
+      <p class="footer-text">Mehndi Art • Satara • Thank You For Visiting ❤️</p>
+    </div>
+  </div>

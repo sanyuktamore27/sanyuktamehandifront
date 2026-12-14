@@ -1,0 +1,36 @@
+.wrap{background:#fdf6eb; padding:60px 20px; text-align:center}
+.title{font-size:56px; font-weight:900; color:#111; margin:0 0 8px 0; letter-spacing:-1px; font-family:serif}
+.title span{color:#7a1e35; font-style:italic}
+.subtitle{color:#888; font-size:16px; margin:0 0 45px 0; letter-spacing:1px}
+
+/* GRID - SAME */
+.grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:22px; max-width:1250px; margin:0 auto}
+
+/* CARD - SHADOW FIX KELAY - LAL KADHLAY */
+.card{position:relative; height:380px; border-radius:22px; overflow:hidden; background:#fff; box-shadow:0 10px 25px rgba(0,0,0,0.12); transition:all 0.35s ease; cursor:pointer}
+.card:hover{transform:translateY(-8px); box-shadow:0 20px 40px rgba(122,30,60,0.22)}
+.card img{width:100%; height:100%; object-fit:cover; transition:.4s}
+.card:hover img{transform:scale(1.08)}
+
+/* BADGE - MAROON KELAY */
+.badge{position:absolute; top:14px; left:14px; background:#7a1e35; color:#fff; font-size:11px; padding:7px 14px; border-radius:20px; font-weight:700; z-index:2; letter-spacing:0.5px; text-transform:uppercase; box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+
+/* LIKES - HEART SARKHA */
+.likes{position:absolute; top:14px; right:14px; background:#fff; color:#111; font-size:12px; padding:7px 12px; border-radius:20px; font-weight:700; z-index:2; box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+
+/* KHALCHA NAV + PRICE - NAVIN ADD KELAY - HA NASLA TAR CARD APURA VATTO */
+.info{position:absolute; left:0; right:0; bottom:0; padding:35px 16px 16px 16px; background:linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.75) 100%); text-align:left; z-index:2}
+.info h3{color:#fff; font-size:20px; margin:0 0 4px 0; font-family:serif}
+.info p{color:#ddd; font-size:13px; margin:0 0 10px 0}
+.price-row{display:flex; justify-content:space-between; align-items:center}
+.price{color:#FFD700; font-weight:800; font-size:18px}
+.view-btn{background:#fff; color:#111; border:none; padding:7px 16px; border-radius:20px; font-weight:700; font-size:13px; cursor:pointer}
+.card:hover .view-btn{background:#7a1e35; color:#fff}
+
+/* MOBILE */
+@media(max-width:768px){
+  .title{font-size:36px}
+  .grid{grid-template-columns:repeat(2, 1fr); gap:14px}
+  .card{height:260px}
+  .info h3{font-size:16px}
+}

@@ -1,0 +1,153 @@
+
+<section class="feedback-page">
+
+  <div class="header">
+    <span class="tag">LOVED BY OUR CLIENTS</span>
+
+    <h1>
+      Client <span>Feedback</span> &amp; Reviews
+    </h1>
+
+    <p>Your words are my mehndi — they stay forever ❤️</p>
+  </div>
+
+  <div class="main-grid">
+
+    <!-- FEEDBACK FORM -->
+    <div class="form-card">
+
+      <h2>Share Your Experience ✨</h2>
+
+      <!-- STAR RATING -->
+      <div class="stars">
+        <label>Your Rating</label>
+
+        <div class="star-row">
+
+          <span
+            *ngFor="let s of [1, 2, 3, 4, 5]"
+            (click)="setRating(s)"
+            (mouseenter)="hoverRating = s"
+            (mouseleave)="hoverRating = 0"
+            [class.active]="s <= (hoverRating || rating)">
+
+            ★
+
+          </span>
+
+          <b>{{hoverRating || rating}}.0 / 5.0</b>
+
+        </div>
+      </div>
+
+      <!-- NAME -->
+      <input
+        type="text"
+        placeholder="Your Name *"
+        [(ngModel)]="formData.name"
+      />
+
+      <!-- EMAIL -->
+      <input
+        type="email"
+        placeholder="Email Address (Optional)"
+        [(ngModel)]="formData.email"
+      />
+
+      <!-- MESSAGE -->
+      <textarea
+        placeholder="Tumcha anubhav kasa hota? Write your feedback..."
+        rows="4"
+        [(ngModel)]="formData.message">
+      </textarea>
+
+      <!-- SUBMIT BUTTON -->
+      <button
+        class="submit"
+        (click)="submitFeedback()"
+        [disabled]="saving">
+
+        {{saving ? 'Submitting...' : 'Submit Feedback ❤️'}}
+
+      </button>
+
+      <!-- SUCCESS -->
+      <div class="success" *ngIf="submitted">
+        ✅ {{successMessage}}
+      </div>
+
+      <!-- ERROR -->
+      <div class="error" *ngIf="errorMessage">
+        {{errorMessage}}
+      </div>
+
+    </div>
+
+    <!-- CUSTOMER REVIEWS -->
+    <div class="reviews">
+
+      <p *ngIf="loading">
+        Feedback loading...
+      </p>
+
+      <div
+        class="review-card"
+        *ngFor="let r of reviews">
+
+        <div class="top">
+
+          <div class="avatar">
+            {{r.name.charAt(0).toUpperCase()}}
+          </div>
+
+          <div>
+            <h4>{{r.name}}</h4>
+
+            <p>
+              ⭐ {{r.rating}}.0
+              <span *ngIf="r.createdAt">
+                • {{r.createdAt | date:'dd MMM yyyy'}}
+              </span>
+            </p>
+          </div>
+
+          <div class="quote">”</div>
+
+        </div>
+
+        <p class="text">
+          "{{r.message}}"
+        </p>
+
+      </div>
+
+      <!-- NO REVIEWS -->
+      <p *ngIf="!loading && reviews.length === 0">
+        ✨ No reviews available yet. Be the first to share your experience!
+      </p>
+
+      <!-- WHATSAPP CTA -->
+      <div class="cta-box">
+
+        <h3>Want to Book Sanyukta?</h3>
+
+        <p>
+          Satara | Karad | Wai | Phaltan - Home Service Available
+        </p>
+
+        <a
+          href="https://wa.me/919579172383"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          📲 Book on WhatsApp
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

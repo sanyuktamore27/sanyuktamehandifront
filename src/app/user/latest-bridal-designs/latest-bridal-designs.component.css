@@ -1,0 +1,227 @@
+/* ===== PAGE BACKGROUND ===== */
+:host{
+    display:block;
+    background:#FFF8FB;
+    min-height:100vh;
+    font-family:'Poppins', 'Segoe UI', sans-serif;
+    padding-bottom:50px;
+  }
+  
+  /* ===== HEADER ===== */
+  .select-header{
+    text-align:center;
+    padding:40px 15px 5px;
+  }
+  .select-small{
+    display:inline-block;
+    background:#FFE0EE;
+    color:#D63384;
+    font-weight:800;
+    letter-spacing:3px;
+    font-size:12px;
+    padding:7px 16px;
+    border-radius:50px;
+    margin:0;
+  }
+  .select-header h2{
+    font-size:42px;
+    margin:14px 0 6px;
+    color:#1A1A1A;
+    font-weight:900;
+    line-height:1.1;
+  }
+  .select-header h2 span{
+    background:linear-gradient(45deg,#FF2E88,#FF7A00);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+  }
+  .select-sub{
+    color:#888;
+    font-size:15px;
+    margin:0;
+  }
+  
+  /* ===== CATEGORY TABS ===== */
+  .category-tabs{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    padding:20px 10px;
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(255,248,251,0.92);
+    backdrop-filter:blur(12px);
+  }
+  .category-tabs button{
+    border:1.5px solid #FFD1E3;
+    background:white;
+    color:#555;
+    padding:10px 22px;
+    border-radius:50px;
+    cursor:pointer;
+    font-weight:700;
+    font-size:14px;
+    transition:0.3s;
+  }
+  .category-tabs button:hover{
+    border-color:#FF2E88;
+    color:#FF2E88;
+    transform:translateY(-2px);
+  }
+  .category-tabs button.active{
+    background:linear-gradient(45deg,#FF2E88,#FF7A00);
+    color:white;
+    border:none;
+    box-shadow:0 10px 25px rgba(255,46,136,0.4);
+    transform:scale(1.05);
+  }
+  
+  /* ===== 3-3 GRID ===== */
+  .design-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+    max-width:1180px;
+    margin:10px auto 0;
+    padding:0 20px;
+  }
+  
+  /* ===== CARD ===== */
+  .design-card{
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 6px 22px rgba(0,0,0,0.07);
+    position:relative;
+    transition:0.35s;
+    border:1px solid #FFE8F1;
+    cursor:pointer;
+  }
+  .design-card:hover{
+    transform:translateY(-10px) scale(1.01);
+    box-shadow:0 22px 40px rgba(255,46,136,0.25);
+    border-color:#FFC2DA;
+  }
+  
+  /* ===== PHOTO ===== */
+  .design-photo{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    display:block;
+    background:#FFF0F5;
+    transition:0.5s;
+  }
+  .design-card:hover .design-photo{
+    transform:scale(1.08);
+  }
+  
+  /* ===== BADGES ===== */
+  .cat-badge{
+    position:absolute;
+    top:14px;
+    left:14px;
+    z-index:2;
+    background:rgba(255,255,255,0.95);
+    color:#FF2E88;
+    padding:6px 14px;
+    border-radius:50px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:0.5px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+  }
+  .tag-badge{
+    position:absolute;
+    top:14px;
+    right:14px;
+    z-index:2;
+    background:linear-gradient(45deg,#FF2E88,#FF7A00);
+    color:white;
+    padding:6px 12px;
+    border-radius:50px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:0.5px;
+    box-shadow:0 5px 14px rgba(255,46,136,0.45);
+  }
+  
+  /* ===== CARD BODY ===== */
+  .card-body{
+    padding:16px 16px 18px;
+  }
+  .card-body h3{
+    font-size:19px;
+    margin:0 0 8px;
+    color:#222;
+    font-weight:800;
+  }
+  .price-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:13px;
+  }
+  .design-price{
+    margin:0;
+    font-size:19px;
+    font-weight:900;
+    color:#FF2E88;
+  }
+  .design-price span{
+    font-size:12px;
+    color:#999;
+    font-weight:500;
+  }
+  .design-rating{
+    margin:0;
+    background:#FFF0F5;
+    color:#D63384;
+    padding:5px 10px;
+    border-radius:50px;
+    font-size:13px;
+    font-weight:700;
+  }
+  
+  /* ===== BUTTON ===== */
+  .card-body button{
+    width:100%;
+    background:#111;
+    color:white;
+    border:none;
+    padding:13px;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:800;
+    font-size:14.5px;
+    letter-spacing:0.3px;
+    transition:0.3s;
+  }
+  .card-body button:hover{
+    background:linear-gradient(45deg,#FF2E88,#FF7A00);
+    box-shadow:0 10px 20px rgba(255,46,136,0.35);
+    transform:translateY(-1px);
+  }
+  
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:900px){
+    .design-grid{
+      grid-template-columns:repeat(2, 1fr);
+      gap:16px;
+    }
+    .design-photo{ height:240px; }
+    .select-header h2{ font-size:32px; }
+  }
+  @media (max-width:550px){
+    .design-grid{
+      grid-template-columns:1fr;
+      gap:18px;
+      padding:0 14px;
+    }
+    .design-photo{ height:320px; }
+    .select-header h2{ font-size:28px; }
+  }

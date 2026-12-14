@@ -1,0 +1,86 @@
+
+<!-- LOGO HEADER -->
+<div class="top-header">
+
+  <img src="logo.jpg" alt="Mehandi Logo" class="main-logo">
+
+  <h1 class="logo-text">
+    Mehandi <span>Art</span>
+  </h1>
+
+  <p class="logo-tagline">
+    Beautiful Designs For Every Occasion
+  </p>
+
+</div>
+
+<!-- NAVBAR -->
+<nav class="main-navbar">
+
+  <ul class="nav-links">
+
+    <li>
+      <a routerLink="/home"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{exact:true}">
+        Home
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/mehandi-designs"
+         routerLinkActive="active">
+        Mehandi Designs
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/latest-trending-designs"
+         routerLinkActive="active">
+        Latest Trending Designs
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/packages"
+         routerLinkActive="active">
+        Packages
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/about-us"
+         routerLinkActive="active">
+        About us
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/feedback"
+         routerLinkActive="active">
+        Feedback
+      </a>
+    </li>
+
+    <li>
+      <a class="register-btn"
+         routerLink="/register"
+         routerLinkActive="active">
+        Register
+      </a>
+    </li>
+
+    <li>
+      <a class="login-btn"
+         routerLink="/login"
+         routerLinkActive="active">
+        Login
+      </a>
+    </li>
+
+  </ul>
+
+</nav>
+
+<!-- PAGE CONTENT -->
+<router-outlet></router-outlet>

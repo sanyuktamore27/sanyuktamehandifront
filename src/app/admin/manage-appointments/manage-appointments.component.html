@@ -1,0 +1,424 @@
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <span>🌸</span>
+      <h2>Sanyukta</h2>
+      <p>Mehandi Atelier</p>
+    </div>
+
+    <p class="menu-label">MENU</p>
+
+    <nav>
+
+      <a routerLink="/admin/dashboard">
+        🏠 Dashboard
+      </a>
+
+      <a routerLink="/admin/manage-appointments" class="active">
+        📅 Manage Appointments
+        <span class="count">{{ appointments.length }}</span>
+      </a>
+
+      <a routerLink="/admin/manage-categories">📂 Manage Categories</a>
+      <a routerLink="/admin/manage-designs">🎨 Manage Designs</a>
+      <a routerLink="/admin/manage-enquiries">💬 Manage Enquiries</a>
+      <a routerLink="/admin/manage-feedback">⭐ Manage Feedback</a>
+      <a routerLink="/admin/manage-pricing">💰 Manage Pricing</a>
+      <a routerLink="/admin/manage-users">👥 Manage Users</a>
+
+    </nav>
+
+    <div class="profile-card">
+
+      <img src="me.jpg" alt="admin">
+
+      <div>
+        <b>Sanyukta Admin</b>
+        <span>admin&#64;sanyukta.com</span>
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- HEADER -->
+    <header class="top">
+
+      <div>
+
+        <span class="pill">📅 APPOINTMENTS</span>
+
+        <h1>Manage Appointments</h1>
+
+        <p>All customer bookings manage here</p>
+
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="notification-area">
+
+        <button
+          type="button"
+          class="notification-bell"
+          (click)="toggleNotifications()">
+
+          🔔
+
+          <span
+            class="notification-count"
+            *ngIf="unreadCount > 0">
+
+            {{ unreadCount }}
+
+          </span>
+
+        </button>
+
+        <div
+          class="notification-dropdown"
+          *ngIf="showNotifications">
+
+          <div class="notification-header">
+
+            <h3>🔔 Notifications</h3>
+
+            <button
+              type="button"
+              class="mark-read"
+              *ngIf="unreadCount > 0"
+              (click)="markAllRead()">
+
+              Mark All Read
+
+            </button>
+
+          </div>
+
+          <div
+            class="notification-item"
+            *ngFor="let n of notifications">
+
+            <b>🎉 New Booking!</b>
+
+            <p>👤 {{ n.name }}</p>
+
+            <p>📞 {{ n.phone }}</p>
+
+            <p>🎨 {{ n.design }}</p>
+
+            <small>
+              📅 {{ n.date }} | ⏰ {{ n.time }}
+            </small>
+
+            <span
+              *ngIf="n.read"
+              class="read-label">
+
+              Read
+
+            </span>
+
+          </div>
+
+          <p
+            class="no-notification"
+            *ngIf="notifications.length === 0">
+
+            No new notifications
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- QUICK LINKS -->
+    <div class="quick-links">
+
+      <a routerLink="/admin/dashboard">🏠 Dashboard</a>
+
+      <a
+        routerLink="/admin/manage-appointments"
+        class="active">
+
+        📅 Appointments
+
+      </a>
+
+      <a routerLink="/admin/manage-categories">📂 Categories</a>
+
+      <a routerLink="/admin/manage-designs">🎨 Designs</a>
+
+      <a routerLink="/admin/manage-enquiries">💬 Enquiries</a>
+
+      <a routerLink="/admin/manage-feedback">⭐ Feedback</a>
+
+      <a routerLink="/admin/manage-pricing">💰 Pricing</a>
+
+      <a routerLink="/admin/manage-users">👥 Users</a>
+
+    </div>
+
+    <!-- STATISTICS -->
+    <section class="stats-row">
+
+      <div class="mini-card">
+
+        <span>Total</span>
+
+        <b>{{ totalCount }}</b>
+
+      </div>
+
+      <div class="mini-card yellow">
+
+        <span>Pending</span>
+
+        <b>{{ pendingCount }}</b>
+
+      </div>
+
+      <div class="mini-card blue">
+
+        <span>Confirmed</span>
+
+        <b>{{ confirmedCount }}</b>
+
+      </div>
+
+      <div class="mini-card green">
+
+        <span>Completed</span>
+
+        <b>{{ completedCount }}</b>
+
+      </div>
+
+      <div class="mini-card">
+
+        <span>Cancelled</span>
+
+        <b>{{ cancelledCount }}</b>
+
+      </div>
+
+    </section>
+
+    <!-- SEARCH AND FILTER -->
+    <section class="filter-row">
+
+      <input
+        class="search"
+        type="text"
+        [(ngModel)]="search"
+        placeholder="🔍 Search Name, Phone, Design...">
+
+      <select [(ngModel)]="filterStatus">
+
+        <option value="All">All</option>
+
+        <option value="Pending">Pending</option>
+
+        <option value="Confirmed">Confirmed</option>
+
+        <option value="Completed">Completed</option>
+
+        <option value="Cancelled">Cancelled</option>
+
+      </select>
+
+    </section>
+
+    <!-- STATUS FILTER -->
+    <section class="chips">
+
+      <button
+        type="button"
+        (click)="filterStatus='All'"
+        [class.on]="filterStatus==='All'">
+
+        All
+
+      </button>
+
+      <button
+        type="button"
+        (click)="filterStatus='Pending'"
+        [class.on]="filterStatus==='Pending'">
+
+        Pending
+
+      </button>
+
+      <button
+        type="button"
+        (click)="filterStatus='Confirmed'"
+        [class.on]="filterStatus==='Confirmed'">
+
+        Confirmed
+
+      </button>
+
+      <button
+        type="button"
+        (click)="filterStatus='Completed'"
+        [class.on]="filterStatus==='Completed'">
+
+        Completed
+
+      </button>
+
+      <button
+        type="button"
+        (click)="filterStatus='Cancelled'"
+        [class.on]="filterStatus==='Cancelled'">
+
+        Cancelled
+
+      </button>
+
+    </section>
+
+    <!-- LOADING -->
+    <p class="empty" *ngIf="isLoading">
+      Loading appointments...
+    </p>
+
+    <!-- APPOINTMENT CARDS -->
+    <section class="grid" *ngIf="!isLoading">
+
+      <div
+        class="card"
+        *ngFor="let a of filteredList">
+
+        <!-- CUSTOMER DETAILS -->
+        <div class="card-top">
+
+          <div class="avatar">
+
+            {{ a.name?.charAt(0) || 'U' }}
+
+          </div>
+
+          <div class="customer-info">
+
+            <h3>{{ a.name }}</h3>
+
+            <p class="phone">
+              📞 {{ a.phone }}
+            </p>
+
+          </div>
+
+          <!-- STATUS -->
+          <span
+            class="badge"
+            [class.pending]="a.status==='Pending'"
+            [class.confirmed]="a.status==='Confirmed'"
+            [class.completed]="a.status==='Completed'"
+            [class.cancelled]="a.status==='Cancelled'">
+
+            {{ a.status }}
+
+          </span>
+
+        </div>
+
+        <!-- BOOKING DETAILS -->
+        <div class="details">
+
+          <p>
+            🎨 <b>{{ a.design }}</b>
+          </p>
+
+          <p>
+            📅 {{ a.date }} | ⏰ {{ a.time }}
+          </p>
+
+          <p class="price">
+            {{ formatPrice(a.price) }}
+          </p>
+
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="actions">
+
+          <button
+            type="button"
+            class="call"
+            (click)="call(a)">
+
+            📞 Call
+
+          </button>
+
+          <button
+            type="button"
+            class="confirm"
+            *ngIf="a.status==='Pending'"
+            (click)="confirm(a)">
+
+            ✓ Confirm
+
+          </button>
+
+          <button
+            type="button"
+            class="complete"
+            *ngIf="a.status==='Confirmed'"
+            (click)="complete(a)">
+
+            ✔ Done
+
+          </button>
+
+          <button
+            type="button"
+            class="cancel"
+            *ngIf="
+              a.status!=='Cancelled' &&
+              a.status!=='Completed'
+            "
+            (click)="cancel(a)">
+
+            ✕ Cancel
+
+          </button>
+
+          <button
+            type="button"
+            class="del"
+            (click)="delete(a)">
+
+            🗑
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- NO APPOINTMENTS -->
+    <p
+      class="empty"
+      *ngIf="!isLoading && filteredList.length === 0">
+
+      No appointments found 😔
+
+    </p>
+
+  </main>
+
+</div>

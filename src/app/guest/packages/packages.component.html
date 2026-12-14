@@ -1,0 +1,40 @@
+
+<section class="wrap">
+
+  <div class="head">
+    <span class="top">🔥 OFFER OFFER OFFER</span>
+    <h1>Mehndi <span>Packages</span> With Offer Price</h1>
+  </div>
+
+  <div class="grid">
+
+    <div class="card" *ngFor="let p of packages">
+
+      <div class="img-box">
+        <img [src]="p.img" [alt]="p.name">
+        <span class="off">{{ p.off }}</span>
+      </div>
+
+      <div class="info">
+
+        <h3>{{ p.name }}</h3>
+
+        <div class="price">
+          <span class="offer">₹{{ p.offer }}</span>
+          <span class="original">₹{{ p.original }}</span>
+        </div>
+
+        <button
+          type="button"
+          class="book-btn"
+          routerLink="/user/book-appointment">
+          Book Now →
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

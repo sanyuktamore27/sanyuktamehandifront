@@ -1,0 +1,174 @@
+
+<div class="contact-header">
+  <p class="contact-small">✦ LET'S TALK ✦</p>
+
+  <h2>Contact <span>Us</span></h2>
+
+  <p class="contact-sub">
+    Booking sathi call kara, WhatsApp kara kiwa form bhara - ami lagech reply karu!
+  </p>
+</div>
+
+<div class="contact-layout">
+
+  <!-- LEFT - INFO CARDS -->
+  <div class="info-side">
+
+    <!-- SHOP ADDRESS -->
+    <div class="info-card pink">
+      <div class="icon">📍</div>
+
+      <div>
+        <b>Our Shop</b>
+        <p>
+          54 A Chimanpura Peth,<br>
+          Satara, Maharashtra
+        </p>
+      </div>
+    </div>
+
+    <!-- CALL -->
+    <div class="info-card orange">
+      <div class="icon">📞</div>
+
+      <div>
+        <b>Call Us</b>
+        <p>+91 9579172383</p>
+      </div>
+
+      <button class="mini-btn" (click)="callNow()">
+        Call Now
+      </button>
+    </div>
+
+    <!-- WHATSAPP -->
+    <div class="info-card green">
+      <div class="icon">💬</div>
+
+      <div>
+        <b>WhatsApp</b>
+        <p>
+          For Fast Reply<br>
+          Message on WhatsApp
+        </p>
+      </div>
+
+      <button class="mini-btn wa" (click)="openWhatsApp()">
+        WhatsApp
+      </button>
+    </div>
+
+    <!-- TIMING -->
+    <div class="info-card purple">
+      <div class="icon">⏰</div>
+
+      <div>
+        <b>Timing</b>
+        <p>
+          Mon - Sun: 9 AM - 9 PM<br>
+          Home Service Available
+        </p>
+      </div>
+    </div>
+
+    <!-- OPEN HOURS -->
+    <div class="hours-box">
+      <b>⭐ Open Today</b>
+      <p>9:00 AM - 9:00 PM • Satara</p>
+
+      <div>
+        <span class="open-dot"></span>
+        Open Now
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT - CONTACT FORM -->
+  <div class="form-card">
+
+    <h3>💌 Booking / Enquiry Form</h3>
+
+    <p class="form-sub">
+      Form bhara, ami 10 min madhe call karu!
+    </p>
+
+    <!-- NAME -->
+    <label>Your Name *</label>
+
+    <input
+      type="text"
+      [(ngModel)]="name"
+      placeholder="Ex: Priya Sharma"
+      maxlength="60"
+    >
+
+    <!-- PHONE -->
+    <label>Phone Number *</label>
+
+    <input
+      type="tel"
+      [(ngModel)]="phone"
+      placeholder="Ex: 98765 43210"
+      maxlength="10"
+      inputmode="numeric"
+    >
+
+    <!-- SERVICE -->
+    <label>Konat Service Pahije?</label>
+
+    <select [(ngModel)]="service">
+
+      <option *ngFor="let s of services" [value]="s">
+        {{ s }}
+      </option>
+
+    </select>
+
+    <!-- MESSAGE -->
+    <label>Your Message *</label>
+
+    <textarea
+      [(ngModel)]="message"
+      rows="4"
+      placeholder="Ex: Mala 28 Nov la bridal mehndi pahije, price kay ahe?"
+      maxlength="1000">
+    </textarea>
+
+    <!-- SEND BUTTON -->
+    <button
+      class="send-btn"
+      (click)="sendMessage()"
+      [disabled]="isLoading">
+
+      {{ isLoading ? 'Sending...' : 'Send Message 🚀' }}
+
+    </button>
+
+    <!-- SUCCESS MESSAGE -->
+    <p class="success-msg" *ngIf="sent">
+      ✅ Thank You! Tumcha message milala, ami lagech call karu!
+    </p>
+
+    <!-- SOCIAL LINKS -->
+    <div class="social-row">
+
+      <span>Follow Us:</span>
+
+      <a href="#" target="_blank">
+        📸 Instagram
+      </a>
+
+      <a href="#" target="_blank">
+        👍 Facebook
+      </a>
+
+      <a href="#" target="_blank">
+        ▶️ YouTube
+      </a>
+
+    </div>
+
+  </div>
+
+</div>

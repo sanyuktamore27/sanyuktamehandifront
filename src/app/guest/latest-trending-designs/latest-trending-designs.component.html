@@ -1,0 +1,11 @@
+<section class="wrap">
+  <h1 class="title">Trending <span>Mehndi</span> 2026</h1>
+
+  <div class="grid">
+    <div class="card" *ngFor="let d of designs">
+      <span class="badge">{{ d.badge }}</span>
+      <span class="likes">❤️ {{ d.likes }}</span>
+      <img [src]="d.img" alt="mehndi design">
+    </div>
+  </div>
+</section>

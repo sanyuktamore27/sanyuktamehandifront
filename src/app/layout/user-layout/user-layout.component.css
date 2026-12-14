@@ -1,0 +1,128 @@
+/* ===== USER LAYOUT - PURN CSS ===== */
+
+/* TOP HEADER - LOGO VARATI MADHE */
+.top-header{
+    background:linear-gradient(180deg, #FFF8F0 0%, #FFEEE2 100%);
+    padding:16px 20px 12px 20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    gap:6px;
+  }
+  .top-left{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+  .main-logo{
+    height:80px; width:80px; object-fit:cover; border-radius:50%;
+    border:3px solid #fff; box-shadow:0 6px 14px rgba(122,30,60,0.20);
+    background:#fff; padding:2px;
+  }
+  .logo-text{ margin:0; font-family:Georgia, serif; font-size:26px; font-weight:800; color:#7A1E3C; line-height:1; }
+  .logo-text span{ color:#D4A017; }
+  .logo-tagline{ margin:3px 0 0 0; font-size:11px; letter-spacing:1px; color:#888; text-transform:uppercase; }
+  .top-right{ display:flex; align-items:center; gap:10px; }
+  .user-pill{
+    background:#fff; border:1.5px solid #FFE0C8; padding:6px 14px;
+    border-radius:30px; font-weight:700; font-size:13px; color:#111;
+    box-shadow:0 4px 10px rgba(0,0,0,0.06);
+  }
+  
+  /* MAIN NAVBAR */
+  .main-navbar{
+    background:#fff;
+    border-top:2px solid #7A1E3C;
+    border-bottom:2px solid #7A1E3C;
+    box-shadow:0 8px 20px rgba(122,30,60,0.10);
+    position:sticky; top:0; z-index:1000;
+    padding:0 10px;
+  }
+  .nav-links{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:4px 18px;
+    list-style:none; margin:0; padding:0;
+    white-space:normal;
+    overflow:visible;
+  }
+  .nav-links li{ list-style:none; flex-shrink:1; }
+  .nav-links li a{
+    display:block; text-decoration:none;
+    color:#111; font-size:13.5px; font-weight:700; font-family:Georgia, serif;
+    padding:11px 2px 9px 2px;
+    position:relative;
+    transition:all 0.3s ease;
+    border-bottom:2px solid transparent;
+    white-space:nowrap;
+  }
+  .nav-links li a:hover{
+    color:#7A1E3C;
+    background:linear-gradient(180deg, #FFF0F5 0%, #fff 100%);
+  }
+  .nav-links li a::after{
+    content:''; position:absolute; left:0; bottom:5px;
+    width:0%; height:2px;
+    background:linear-gradient(90deg, #7A1E3C, #FF6B6B, #D4A017);
+    border-radius:10px;
+    transition:width 0.35s ease;
+  }
+  .nav-links li a:hover::after{ width:100%; }
+  .nav-links li a.active{
+    color:#7A1E3C !important;
+    border-bottom:2px solid #7A1E3C !important;
+    background:linear-gradient(180deg, #FFF0F5 0%, #fff 100%);
+  }
+  .nav-links li a.active::after{
+    width:100% !important;
+    background:#7A1E3C !important;
+  }
+  .nav-links li a:focus{ outline:none; box-shadow:none; }
+  
+  /* LOGOUT - KALA BUTTON */
+  .nav-links li:last-child a{
+    color:#fff !important;
+    background:#111 !important;
+    padding:5px 14px !important;
+    font-size:13px !important;
+    border-radius:30px !important;
+    border-bottom:none !important;
+    margin-left:4px;
+    box-shadow:0 6px 14px rgba(0,0,0,0.20);
+  }
+  .nav-links li:last-child a::after{ display:none; }
+  .nav-links li:last-child a:hover{
+    background:#7A1E3C !important;
+    color:#fff !important;
+    transform:scale(1.05);
+  }
+  .nav-links li:last-child a.active{
+    background:#7A1E3C !important;
+    color:#fff !important;
+    border-bottom:none !important;
+  }
+  
+  /* CONTENT + FOOTER */
+  .user-content{ min-height:60vh; background:#FFF8F0; }
+  .footer{
+    background:#111; color:#fff; text-align:center;
+    padding:18px 15px; border-top:3px solid #7A1E3C;
+  }
+  .footer p{ margin:0; font-size:14px; font-weight:700; }
+  .footer-small{ margin-top:5px !important; font-size:11px !important; color:#aaa !important; font-weight:400 !important; }
+  
+  /* MOBILE */
+  @media(max-width:768px){
+    .top-header{ justify-content:center; text-align:center; }
+    .top-left{ justify-content:center; }
+    .main-logo{ height:62px; width:62px; }
+    .logo-text{ font-size:22px; }
+    .nav-links{ justify-content:center; gap:2px 14px; }
+    .nav-links li a{ font-size:12.5px; padding:9px 1px 7px 1px; }
+    .nav-links li:last-child a{ font-size:12px !important; padding:4px 12px !important; }
+  }

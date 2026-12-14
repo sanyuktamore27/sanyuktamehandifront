@@ -1,0 +1,308 @@
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="logo">
+      <span>🌸</span>
+      <h2>Sanyukta</h2>
+      <p>Mehandi Atelier</p>
+    </div>
+
+    <p class="menu-label">MENU</p>
+
+    <nav>
+      <a routerLink="/admin/dashboard" routerLinkActive="active">
+        🏠 Dashboard
+      </a>
+
+      <a routerLink="/admin/manage-appointments" routerLinkActive="active">
+        📅 Manage Appointments
+        <span class="count">24</span>
+      </a>
+
+      <a routerLink="/admin/manage-categories" routerLinkActive="active">
+        📂 Manage Categories
+      </a>
+
+      <a routerLink="/admin/manage-designs" routerLinkActive="active">
+        🎨 Manage Designs
+      </a>
+
+      <a routerLink="/admin/manage-enquiries" routerLinkActive="active">
+        💬 Manage Enquiries
+      </a>
+
+      <a routerLink="/admin/manage-feedback" routerLinkActive="active">
+        ⭐ Manage Feedback
+      </a>
+
+      <a routerLink="/admin/manage-pricing" routerLinkActive="active">
+        💰 Manage Pricing
+      </a>
+
+      <a routerLink="/admin/manage-users" routerLinkActive="active">
+        👥 Manage Users
+      </a>
+    </nav>
+
+    <div class="profile-card">
+      <img src="me.jpg" alt="admin">
+
+      <div>
+        <b>Sanyukta Admin</b>
+        <span>admin&#64;sanyukta.com</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- HEADER -->
+    <div class="top">
+
+      <div>
+        <span class="pill">💬 ENQUIRIES</span>
+
+        <h1>Manage Enquiries</h1>
+
+        <p>{{newCount}} new messages ahet - lavkar reply kara!</p>
+      </div>
+
+      <a routerLink="/" class="home-btn">
+        🏠 Visit Website
+      </a>
+
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="quick-links">
+
+      <a routerLink="/admin/dashboard">
+        🏠 Dashboard
+      </a>
+
+      <a routerLink="/admin/manage-appointments">
+        📅 Appointments
+      </a>
+
+      <a routerLink="/admin/manage-categories">
+        📂 Categories
+      </a>
+
+      <a routerLink="/admin/manage-designs">
+        🎨 Designs
+      </a>
+
+      <a routerLink="/admin/manage-enquiries" class="active">
+        💬 Enquiries
+      </a>
+
+      <a routerLink="/admin/manage-feedback">
+        ⭐ Feedback
+      </a>
+
+      <a routerLink="/admin/manage-pricing">
+        💰 Pricing
+      </a>
+
+      <a routerLink="/admin/manage-users">
+        👥 Users
+      </a>
+
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="stats-row">
+
+      <div class="mini-card">
+        <span>📊 Total Enquiries</span>
+        <b>{{enquiries.length}}</b>
+      </div>
+
+      <div class="mini-card red">
+        <span>🔴 New</span>
+        <b>{{newCount}}</b>
+      </div>
+
+      <div class="mini-card blue">
+        <span>💙 Replied</span>
+        <b>{{repliedCount}}</b>
+      </div>
+
+      <div class="mini-card green">
+        <span>✅ Closed</span>
+        <b>{{closedCount}}</b>
+      </div>
+
+    </div>
+
+    <!-- REFRESH BUTTON -->
+    <div class="refresh-row">
+      <button
+        class="refresh-btn"
+        (click)="loadEnquiries()"
+        [disabled]="isLoading">
+
+        {{isLoading ? 'Loading...' : '🔄 Refresh Enquiries'}}
+
+      </button>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading-msg" *ngIf="isLoading">
+      ⏳ Loading enquiries...
+    </div>
+
+    <!-- ERROR -->
+    <div class="error-msg" *ngIf="errorMessage">
+      ❌ {{errorMessage}}
+    </div>
+
+    <!-- SEARCH AND FILTER -->
+    <div class="filter-row">
+
+      <input
+        class="search"
+        type="text"
+        [(ngModel)]="search"
+        placeholder="🔍 Name, Phone, Message shodha..."
+      >
+
+      <select [(ngModel)]="filterStatus">
+        <option value="All">All Enquiries</option>
+        <option value="New">New</option>
+        <option value="Replied">Replied</option>
+        <option value="Closed">Closed</option>
+      </select>
+
+    </div>
+
+    <!-- FILTER CHIPS -->
+    <div class="chips">
+
+      <button
+        (click)="filterStatus='All'"
+        [class.on]="filterStatus==='All'">
+        All
+      </button>
+
+      <button
+        (click)="filterStatus='New'"
+        [class.on]="filterStatus==='New'">
+        🔴 New
+      </button>
+
+      <button
+        (click)="filterStatus='Replied'"
+        [class.on]="filterStatus==='Replied'">
+        💙 Replied
+      </button>
+
+      <button
+        (click)="filterStatus='Closed'"
+        [class.on]="filterStatus==='Closed'">
+        ✅ Closed
+      </button>
+
+    </div>
+
+    <!-- ENQUIRY CARDS -->
+    <div class="grid" *ngIf="!isLoading">
+
+      <div
+        class="card"
+        *ngFor="let e of filteredList"
+        [class.new-card]="e.status==='New'">
+
+        <!-- CARD HEADER -->
+        <div class="card-top">
+
+          <div class="avatar">
+            {{e.name.charAt(0).toUpperCase()}}
+          </div>
+
+          <div class="who">
+            <h3>{{e.name}}</h3>
+            <p>📞 {{e.phone}}</p>
+            <p>📅 {{e.date}}</p>
+          </div>
+
+          <span
+            class="badge"
+            [class.new]="e.status==='New'"
+            [class.replied]="e.status==='Replied'"
+            [class.closed]="e.status==='Closed'">
+
+            {{e.status}}
+
+          </span>
+
+        </div>
+
+        <!-- MESSAGE -->
+        <div class="msg-box">
+          💬 "{{e.msg}}"
+        </div>
+
+        <!-- DESIGN DETAILS -->
+        <div class="meta">
+          <span>🎨 {{e.design}}</span>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="actions">
+
+          <button
+            class="whatsapp"
+            (click)="reply(e)">
+            💬 WhatsApp
+          </button>
+
+          <button
+            class="call"
+            (click)="call(e)">
+            📞 Call
+          </button>
+
+          <button
+            class="close-btn"
+            (click)="close(e)"
+            *ngIf="e.status!=='Closed'">
+            ✔ Close
+          </button>
+
+          <button
+            class="reopen"
+            (click)="reopen(e)"
+            *ngIf="e.status==='Closed'">
+            ↩ Reopen
+          </button>
+
+          <button
+            class="del"
+            (click)="delete(e)">
+            🗑 Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- EMPTY MESSAGE -->
+    <p
+      class="empty"
+      *ngIf="!isLoading && !errorMessage && filteredList.length===0">
+
+      😔 Kahi enquiry sapadli nahi!
+
+    </p>
+
+  </div>
+
+</div>

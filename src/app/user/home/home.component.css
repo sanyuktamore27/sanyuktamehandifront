@@ -1,0 +1,404 @@
+
+/* USER HOME */
+
+* {
+  box-sizing: border-box;
+}
+
+/* WELCOME BANNER */
+
+.welcome-box {
+  background: linear-gradient(
+    135deg,
+    #7A1E3C 0%,
+    #B03A5B 50%,
+    #D4A017 100%
+  );
+
+  color: #fff;
+  text-align: center;
+  padding: 38px 20px;
+  border-radius: 0 0 25px 25px;
+}
+
+.welcome-small {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.welcome-box h2 {
+  margin: 10px 0 8px;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.welcome-box h2 span {
+  color: #FFE08A;
+}
+
+.welcome-sub {
+  margin: 0 auto;
+  max-width: 550px;
+  font-size: 14px;
+  opacity: 0.95;
+  line-height: 1.6;
+}
+
+.welcome-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.welcome-btns a {
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-weight: 800;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.btn-pink {
+  background: #fff;
+  color: #7A1E3C;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.btn-pink:hover {
+  background: #FFE08A;
+  transform: translateY(-3px);
+}
+
+.btn-white {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+.btn-white:hover {
+  background: #fff;
+  color: #7A1E3C;
+}
+
+/* QUICK CARDS */
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.quick-card {
+  background: #fff;
+  border: 1px solid #FFE0C8;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s;
+}
+
+.quick-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(122, 30, 60, 0.15);
+}
+
+.quick-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.quick-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-family: Georgia, serif;
+  color: #111;
+}
+
+.quick-card p {
+  margin: 8px 0;
+  font-size: 13px;
+  color: #777;
+  line-height: 1.5;
+}
+
+.quick-card span {
+  color: #7A1E3C;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+/* SECTION HEADING */
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1000px;
+  margin: 10px auto 0;
+  padding: 0 20px;
+  gap: 10px;
+}
+
+.section-head h3 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  color: #7A1E3C;
+}
+
+.section-head a {
+  text-decoration: none;
+  color: #111;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.section-head a:hover {
+  color: #B03A5B;
+}
+
+/* DESIGN GRID */
+
+.design-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 15px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.design-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.design-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(122, 30, 60, 0.15);
+}
+
+.design-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: contain;
+  background: #fff;
+  display: block;
+}
+
+.design-info {
+  padding: 14px;
+}
+
+.design-info h4 {
+  margin: 0;
+  font-size: 15px;
+  font-family: Georgia, serif;
+  color: #222;
+}
+
+.design-info p {
+  margin: 6px 0 10px;
+  font-size: 13px;
+  color: #777;
+}
+
+.design-info button {
+  width: 100%;
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.design-info button:hover {
+  background: #7A1E3C;
+}
+
+/* OFFER AND WHY US */
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 10px 20px 25px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.offer-box {
+  background: #FFF0F5;
+  border: 2px dashed #7A1E3C;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+
+.offer-box h3 {
+  margin: 0;
+  color: #7A1E3C;
+  font-family: Georgia, serif;
+}
+
+.offer-box p {
+  font-size: 14px;
+  color: #444;
+}
+
+.offer-code {
+  background: #7A1E3C;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 800;
+}
+
+.offer-box button {
+  background: #7A1E3C;
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.offer-box button:hover {
+  background: #B03A5B;
+  transform: translateY(-2px);
+}
+
+.why-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.why-box h3 {
+  margin: 0 0 12px;
+  font-family: Georgia, serif;
+  color: #7A1E3C;
+}
+
+.why-box ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.why-box li {
+  font-size: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  color: #444;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .welcome-box {
+    padding: 30px 15px;
+  }
+
+  .welcome-box h2 {
+    font-size: 25px;
+  }
+
+  .quick-grid,
+  .design-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .design-card img {
+    height: 280px;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+
+  .welcome-box {
+    padding: 28px 15px;
+  }
+
+  .welcome-small {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .welcome-box h2 {
+    font-size: 22px;
+  }
+
+  .welcome-sub {
+    font-size: 13px;
+  }
+
+  .welcome-btns {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .welcome-btns a {
+    width: 90%;
+    max-width: 280px;
+  }
+
+  .quick-grid,
+  .design-grid,
+  .bottom-grid {
+    grid-template-columns: 1fr;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .quick-card {
+    padding: 18px;
+  }
+
+  .section-head {
+    padding: 0 15px;
+  }
+
+  .section-head h3 {
+    font-size: 17px;
+  }
+
+  .design-card img {
+    height: 300px;
+  }
+
+  .offer-box,
+  .why-box {
+    padding: 17px;
+  }
+}

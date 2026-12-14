@@ -1,0 +1,54 @@
+:host{ display:block; background:#FFF8FB; min-height:100vh; font-family:'Poppins', sans-serif; padding-bottom:50px; }
+.contact-header{ text-align:center; padding:35px 15px 5px; }
+.contact-small{ display:inline-block; background:#FFE0EE; color:#D63384; font-weight:800; letter-spacing:3px; font-size:12px; padding:7px 16px; border-radius:50px; margin:0; }
+.contact-header h2{ font-size:38px; margin:14px 0 6px; font-weight:900; color:#1A1A1A; }
+.contact-header h2 span{ background:linear-gradient(45deg,#FF2E88,#FF7A00); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+.contact-sub{ color:#888; font-size:15px; margin:0; }
+
+.contact-layout{ display:grid; grid-template-columns:1fr 1.2fr; gap:24px; max-width:1100px; margin:25px auto 0; padding:0 20px; align-items:start; }
+
+.info-side{ display:flex; flex-direction:column; gap:14px; }
+.info-card{ background:white; padding:18px; border-radius:20px; box-shadow:0 6px 20px rgba(0,0,0,0.06); border:1px solid #FFE8F1; display:flex; gap:14px; align-items:flex-start; transition:0.3s; }
+.info-card:hover{ transform:translateY(-3px); box-shadow:0 12px 28px rgba(255,46,136,0.15); }
+.info-card .icon{ width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0; }
+.info-card.pink .icon{ background:#FFE0EE; }
+.info-card.orange .icon{ background:#FFE8D1; }
+.info-card.green .icon{ background:#D1FADF; }
+.info-card.purple .icon{ background:#E8D9FF; }
+.info-card b{ font-size:16px; }
+.info-card p{ margin:4px 0 0; color:#777; font-size:14px; line-height:1.5; }
+.mini-btn{ margin-left:auto; background:#111; color:white; border:none; padding:9px 16px; border-radius:11px; cursor:pointer; font-weight:700; font-size:13px; align-self:center; }
+.mini-btn.wa{ background:#25D366; }
+.mini-btn:hover{ transform:scale(1.05); }
+
+.hours-box{ background:linear-gradient(135deg,#FF2E88,#FF7A00); color:white; padding:18px 20px; border-radius:20px; display:flex; flex-direction:column; gap:2px; position:relative; overflow:hidden; }
+.hours-box b{ font-size:16px; }
+.hours-box p{ margin:0; font-size:13.5px; opacity:0.9; }
+.open-dot{ display:inline-block; width:9px; height:9px; background:#22FF88; border-radius:50%; margin-right:6px; box-shadow:0 0 0 4px rgba(255,255,255,0.25); animation:pulse 1.5s infinite; }
+@keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(255,255,255,0.4); } 100%{ box-shadow:0 0 0 8px rgba(255,255,255,0); } }
+
+.form-card{ background:white; padding:26px; border-radius:24px; box-shadow:0 8px 28px rgba(0,0,0,0.07); border:1px solid #FFE8F1; }
+.form-card h3{ margin:0; font-size:20px; font-weight:800; }
+.form-sub{ color:#888; font-size:13.5px; margin:6px 0 18px; }
+.form-card label{ display:block; font-size:13.5px; font-weight:700; color:#444; margin:14px 0 6px; }
+.form-card input, .form-card select, .form-card textarea{ width:100%; box-sizing:border-box; padding:13px 14px; border:1.5px solid #FFD1E3; border-radius:13px; font-size:14px; font-family:inherit; outline:none; background:#FFF8FB; }
+.form-card input:focus, .form-card select:focus, .form-card textarea:focus{ border-color:#FF2E88; background:white; box-shadow:0 0 0 3px rgba(255,46,136,0.12); }
+.send-btn{ width:100%; margin-top:18px; background:linear-gradient(45deg,#FF2E88,#FF7A00); color:white; border:none; padding:14px; border-radius:14px; font-weight:800; font-size:15px; cursor:pointer; box-shadow:0 10px 22px rgba(255,46,136,0.35); transition:0.3s; }
+.send-btn:hover{ transform:translateY(-2px); }
+.success-msg{ text-align:center; color:#22C55E; font-weight:700; font-size:14px; margin:12px 0 0; }
+.social-row{ display:flex; gap:12px; align-items:center; justify-content:center; margin-top:20px; padding-top:16px; border-top:1px dashed #FFD1E3; font-size:13.5px; color:#888; }
+.social-row a{ color:#FF2E88; text-decoration:none; font-weight:700; }
+.social-row a:hover{ text-decoration:underline; }
+
+@media (max-width:850px){
+  .contact-layout{ grid-template-columns:1fr; }
+  .contact-header h2{ font-size:30px; }
+  .info-card{ flex-wrap:wrap; }
+  .mini-btn{ margin-left:0; }
+}
+
+.send-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}

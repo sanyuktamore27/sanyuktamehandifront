@@ -1,0 +1,5 @@
+.admin-wrapper{display:flex; min-height:100vh;}
+.sidebar{width:230px; background:#2d0f0f; padding:20px; color:white;}
+.sidebar a{display:block; padding:10px; color:white; text-decoration:none; margin:5px 0;}
+.sidebar a.active, .sidebar a:hover{background:#5a2d2d; color:#d4a76a;}
+.content{flex:1; padding:20px; background:#121212; color:white;}

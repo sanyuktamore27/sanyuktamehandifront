@@ -1,0 +1,253 @@
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="logo">
+      <span>🌸</span>
+      <h2>Sanyukta</h2>
+      <p>Mehandi Atelier</p>
+    </div>
+
+    <p class="menu-label">MENU</p>
+
+    <nav>
+      <a routerLink="/admin/dashboard">🏠 Dashboard</a>
+
+      <a routerLink="/admin/manage-appointments">
+        📅 Manage Appointments
+        <span class="count">24</span>
+      </a>
+
+      <a routerLink="/admin/manage-categories">📂 Manage Categories</a>
+      <a routerLink="/admin/manage-designs">🎨 Manage Designs</a>
+      <a routerLink="/admin/manage-enquiries">💬 Manage Enquiries</a>
+      <a routerLink="/admin/manage-feedback">⭐ Manage Feedback</a>
+
+      <a routerLink="/admin/manage-pricing" class="active">
+        💰 Manage Pricing
+      </a>
+
+      <a routerLink="/admin/manage-users">👥 Manage Users</a>
+    </nav>
+
+    <div class="profile-card">
+      <img src="me.jpg" alt="admin">
+
+      <div>
+        <b>Sanyukta Admin</b>
+        <span>admin&#64;sanyukta.com</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- HEADER -->
+    <div class="top">
+
+      <div>
+        <span class="pill">💰 PRICING PLANS</span>
+        <h1>Manage Pricing</h1>
+        <p>{{activeCount}} active plans ahet</p>
+      </div>
+
+      <div class="top-actions">
+
+        <a routerLink="/" class="home-btn">
+          🏠 Visit Website
+        </a>
+
+        <button class="add-btn" (click)="showAdd = !showAdd">
+          + Add Plan
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="quick-links">
+
+      <a routerLink="/admin/dashboard">🏠 Dashboard</a>
+      <a routerLink="/admin/manage-appointments">📅 Appointments</a>
+      <a routerLink="/admin/manage-categories">📂 Categories</a>
+      <a routerLink="/admin/manage-designs">🎨 Designs</a>
+      <a routerLink="/admin/manage-enquiries">💬 Enquiries</a>
+      <a routerLink="/admin/manage-feedback">⭐ Feedback</a>
+
+      <a routerLink="/admin/manage-pricing" class="active">
+        💰 Pricing
+      </a>
+
+      <a routerLink="/admin/manage-users">👥 Users</a>
+
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="stats-row">
+
+      <div class="stat-card">
+        <span>💰</span>
+        <div>
+          <p>Total Plans</p>
+          <h2>{{plans.length}}</h2>
+        </div>
+      </div>
+
+      <div class="stat-card green">
+        <span>✅</span>
+        <div>
+          <p>Active Plans</p>
+          <h2>{{activeCount}}</h2>
+        </div>
+      </div>
+
+      <div class="stat-card red">
+        <span>⏸</span>
+        <div>
+          <p>Inactive Plans</p>
+          <h2>{{inactiveCount}}</h2>
+        </div>
+      </div>
+
+      <div class="stat-card orange">
+        <span>🔥</span>
+        <div>
+          <p>Popular Plans</p>
+          <h2>{{popularCount}}</h2>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ADD PLAN FORM -->
+    <div class="add-box" *ngIf="showAdd">
+
+      <h3>✨ Navin Pricing Plan Add Kara</h3>
+
+      <div class="form-row">
+
+        <input
+          type="text"
+          [(ngModel)]="newName"
+          placeholder="Plan Name - ex: Bridal Mehandi">
+
+        <input
+          type="text"
+          [(ngModel)]="newPrice"
+          placeholder="Price - ex: 5000">
+
+        <input
+          type="text"
+          [(ngModel)]="newOldPrice"
+          placeholder="Old Price - ex: 7000">
+
+      </div>
+
+      <input
+        class="full"
+        type="text"
+        [(ngModel)]="newDesc"
+        placeholder="Description liha...">
+
+      <div class="form-btns">
+
+        <button class="save" (click)="addPlan()">
+          ✓ Save Plan
+        </button>
+
+        <button class="cancel-btn" (click)="resetForm()">
+          Cancel
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- PRICING CARDS -->
+    <div class="grid">
+
+      <div
+        class="card"
+        *ngFor="let p of plans"
+        [class.popular-card]="p.popular"
+        [class.inactive-card]="!p.active"
+        [style.--c]="p.color">
+
+        <span class="pop-tag" *ngIf="p.popular">
+          🔥 MOST POPULAR
+        </span>
+
+        <span class="badge" [class.off]="!p.active">
+          {{p.active ? 'Active' : 'Inactive'}}
+        </span>
+
+        <h3>{{p.name}}</h3>
+
+        <p class="desc">{{p.desc}}</p>
+
+        <!-- PRICE -->
+        <div class="price-row">
+
+          <span class="price">{{p.price}}</span>
+          <span class="old">{{p.oldPrice}}</span>
+
+          <button
+            class="edit-price"
+            (click)="editPrice(p)"
+            title="Edit Price">
+            ✏️
+          </button>
+
+        </div>
+
+        <!-- FEATURES -->
+        <div class="features">
+
+          <p *ngFor="let f of p.features">
+            <span>✓</span> {{f}}
+          </p>
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="actions">
+
+          <button
+            class="popular-btn"
+            (click)="makePopular(p)"
+            [class.on]="p.popular">
+            {{p.popular ? '★ Popular' : '☆ Popular kara'}}
+          </button>
+
+          <button class="toggle" (click)="toggle(p)">
+            {{p.active ? '⏸ Hide' : '▶ Show'}}
+          </button>
+
+          <button
+            class="del"
+            (click)="delete(p)"
+            title="Delete Plan">
+            🗑
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- EMPTY MESSAGE -->
+    <div class="empty" *ngIf="plans.length === 0">
+      <span>💰</span>
+      <h3>No Pricing Plans Found</h3>
+      <p>Navin pricing plan add karanyasathi Add Plan click kara.</p>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,139 @@
+
+<!-- WELCOME BANNER -->
+<div class="welcome-box">
+
+  <p class="welcome-small">
+    ✦ WELCOME, {{ userName | uppercase }} ✦
+  </p>
+
+  <h2>Your Mehandi, <span>Your Style!</span> ❤️</h2>
+
+  <p class="welcome-sub">
+    Bridal, Arabic, Engagement - everything at one place.
+    Book now, choose your favourite design, and get ready!
+  </p>
+
+  <div class="welcome-btns">
+    <a routerLink="/user/book-appointment" class="btn-pink">
+      📅 Book Appointment
+    </a>
+
+    <a routerLink="/user/select-designs" class="btn-white">
+      🎨 Select Designs
+    </a>
+  </div>
+
+</div>
+
+<!-- QUICK BOXES -->
+<div class="quick-grid">
+
+  <div class="quick-card" routerLink="/user/book-appointment">
+    <div class="quick-icon">📅</div>
+    <h3>Book Appointment</h3>
+    <p>Select date and time to fix your booking</p>
+    <span>Book Now →</span>
+  </div>
+
+  <div class="quick-card" routerLink="/user/select-designs">
+    <div class="quick-icon">🎨</div>
+    <h3>Select Designs</h3>
+    <p>Choose your favourite from 500+ Designs</p>
+    <span>View Designs →</span>
+  </div>
+
+  <div class="quick-card" routerLink="/user/my-previous-orders">
+    <div class="quick-icon">📦</div>
+    <h3>My Orders</h3>
+    <p>View all your previous bookings</p>
+    <span>Check Orders →</span>
+  </div>
+
+</div>
+
+<!-- LATEST BRIDAL DESIGNS -->
+<div class="section-head">
+  <h3>🔥 Latest Bridal Designs</h3>
+
+  <a routerLink="/user/latest-bridal-designs">
+    View All →
+  </a>
+</div>
+
+<div class="design-grid">
+
+  <!-- BRIDAL DESIGN -->
+  <div class="design-card">
+    <img src="/b.6.jpg" alt="Royal Bridal Full Hand Design">
+
+    <div class="design-info">
+      <h4>Royal Bridal Full Hand</h4>
+      <p>⭐ 4.9 • ₹2,999 onwards</p>
+
+      <button routerLink="/user/book-appointment">
+        Book This
+      </button>
+    </div>
+  </div>
+
+  <!-- ARABIC DESIGN -->
+  <div class="design-card">
+    <img src="/a.1.jpg" alt="Trending Arabic Mehndi Design">
+
+    <div class="design-info">
+      <h4>Trending Arabic</h4>
+      <p>⭐ 4.8 • ₹999 onwards</p>
+
+      <button routerLink="/user/book-appointment">
+        Book This
+      </button>
+    </div>
+  </div>
+
+  <!-- ENGAGEMENT DESIGN -->
+  <div class="design-card">
+    <img src="/e6.jpg" alt="Engagement Special Mehndi Design">
+
+    <div class="design-info">
+      <h4>Engagement Special</h4>
+      <p>⭐ 5.0 • ₹1,499 onwards</p>
+
+      <button routerLink="/user/book-appointment">
+        Book This
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- OFFER AND WHY CHOOSE US -->
+<div class="bottom-grid">
+
+  <div class="offer-box">
+    <h3>🎉 Special Offer For You!</h3>
+
+    <p>
+      Get <b>20% OFF</b> on Bridal Booking this month
+    </p>
+
+    <p>
+      Code: <span class="offer-code">MEHANDI20</span>
+    </p>
+
+    <button routerLink="/user/book-appointment">
+      Claim Offer
+    </button>
+  </div>
+
+  <div class="why-box">
+    <h3>Why Choose Us?</h3>
+
+    <ul>
+      <li>✅ 100% Natural Mehandi - Chemical Free</li>
+      <li>✅ 8+ Years of Experience</li>
+      <li>✅ Home Service Available in Satara</li>
+      <li>✅ Dark Color Guarantee</li>
+    </ul>
+  </div>
+
+</div>

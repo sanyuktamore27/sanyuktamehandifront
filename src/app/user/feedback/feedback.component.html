@@ -1,0 +1,53 @@
+<div class="feedback-header">
+    <p class="feedback-small">✦ WE LOVE YOUR WORDS ✦</p>
+    <h2>Share Your <span>Feedback</span></h2>
+    <p class="feedback-sub">Send your opinion..</p>
+  </div>
+  
+  <div class="feedback-layout">
+    <!-- LEFT - FORM -->
+    <div class="feedback-form-card">
+      <h3>💬CUSTOMER FEEDBACK</h3>
+  
+      <label>Your Name</label>
+      <input type="text" [(ngModel)]="name" placeholder="Ex: Priya Sharma">
+  
+      <label>Konat Design Kelat?</label>
+      <select [(ngModel)]="design">
+        <option *ngFor="let d of designs">{{ d }}</option>
+      </select>
+  
+      <label>Rating Dya</label>
+      <div class="stars">
+        <span *ngFor="let s of [1,2,3,4,5]"
+              (click)="setRating(s)"
+              (mouseenter)="hoverRating = s"
+              (mouseleave)="hoverRating = 0"
+              [class.active]="s <= (hoverRating || rating)">★</span>
+        <b>{{ rating }} / 5</b>
+      </div>
+  
+      <label>Your Feedback</label>
+      <textarea [(ngModel)]="message" rows="4" placeholder="Design kasa vatla? Staff kasa hota? Lihaycha..."></textarea>
+  
+      <button class="submit-btn" (click)="submitFeedback()">Submit Feedback ❤️</button>
+      <p class="success-msg" *ngIf="submitted">✅ Thank You! Tumcha feedback add zala!</p>
+    </div>
+  
+    <!-- RIGHT - REVIEWS -->
+    <div class="reviews-box">
+      <h3>⭐ Client Reviews <span>({{ feedbacks.length }})</span></h3>
+  
+      <div class="review-card" *ngFor="let f of feedbacks">
+        <div class="review-top">
+          <div class="avatar">{{ f.img }}</div>
+          <div>
+            <b>{{ f.name }}</b>
+            <p>{{ f.design }} • {{ f.date }}</p>
+          </div>
+          <span class="star-text">{{ getStars(f.rating) }}</span>
+        </div>
+        <p class="review-msg">"{{ f.msg }}"</p>
+      </div>
+    </div>
+  </div>

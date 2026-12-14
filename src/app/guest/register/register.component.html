@@ -1,0 +1,80 @@
+<section class="register-page">
+    <div class="left">
+      <div class="logo">SANYUKTA<br><span>MEHNDI ATELIER</span></div>
+      <h1>Book Your <br><em>Dream Mehndi</em></h1>
+      <ul>
+        <li>✓ Trusted by 1000+ Brides</li>
+        <li>✓ Home Service in Satara, Karad, Wai, Phaltan</li>
+        <li>✓ Free Trial Design on Booking</li>
+      </ul>
+      <div class="mehndi-art">❦</div>
+    </div>
+  
+    <div class="right">
+      <div class="form-card">
+        <h2>Create Account ✨</h2>
+        <p class="sub">Register now and get instant 10% OFF on your first booking</p>
+  
+        <div class="input-group">
+          <label>Full Name *</label>
+          <input type="text" placeholder="e.g. Sanyukta More" [(ngModel)]="user.name">
+        </div>
+  
+        <div class="row">
+          <div class="input-group">
+            <label>Phone Number *</label>
+            <input type="tel" placeholder="95XXXXXXXX" [(ngModel)]="user.phone">
+          </div>
+          <div class="input-group">
+            <label>City</label>
+            <select [(ngModel)]="user.city">
+              <option>Satara</option><option>Karad</option><option>Wai</option><option>Phaltan</option><option>Mahabaleshwar</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+  
+        <div class="input-group">
+          <label>Email *</label>
+          <input
+            type="email"
+            placeholder="your@email.com"
+            [(ngModel)]="user.email"
+            required
+          >
+        </div>
+  
+        <div class="row">
+          <div class="input-group">
+            <label>Occasion Type</label>
+            <select [(ngModel)]="user.occasion">
+              <option>Bridal Mehndi</option><option>Engagement</option><option>Baby Shower</option><option>Festival Mehndi</option><option>Group / Family</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Function Date</label>
+            <input type="date" [(ngModel)]="user.date">
+          </div>
+        </div>
+  
+        <div class="input-group pass">
+          <label>Password *</label>
+          <input [type]="showPass ? 'text' : 'password'" placeholder="Minimum 6 characters" [(ngModel)]="user.password">
+          <span (click)="showPass = !showPass">{{showPass ? '🙈' : '👁️'}}</span>
+        </div>
+  
+        <button
+                  class="btn-register"
+                  (click)="register()"
+                  [disabled]="loading">
+
+              {{ loading ? 'Please wait...' : 'Register & Get 10% OFF ❤️' }}
+
+       </button>
+        <div class="login-link">Already have an account? <a routerLink="/login">Login Here</a></div>
+  
+        <div class="success-msg" *ngIf="success">
+          ✅ Welcome {{user.name}}! Registration Successful - Our team will call you shortly!
+        </div>
+      </div>
+    </div>
+  </section>

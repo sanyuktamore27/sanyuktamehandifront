@@ -1,0 +1,206 @@
+
+<!-- HEADER -->
+<div class="book-header">
+  <p class="book-small">✦ BOOK YOUR SLOT ✦</p>
+
+  <h2>
+    Book Your <span>Mehandi Appointment</span>
+  </h2>
+
+  <p class="book-sub">
+    Select design, date & time. We will confirm on WhatsApp.
+  </p>
+</div>
+
+<div class="book-wrap">
+
+  <!-- LEFT - FORM -->
+  <form class="book-form" (ngSubmit)="bookNow()">
+
+    <h3>📝 Your Details</h3>
+
+    <label>Full Name</label>
+    <input
+      type="text"
+      placeholder="Ex. Priya Sharma"
+      [(ngModel)]="booking.name"
+      name="name"
+      required>
+
+    <label>Mobile Number</label>
+    <input
+      type="tel"
+      placeholder="Enter 10 digit mobile number"
+      [(ngModel)]="booking.phone"
+      name="phone"
+      maxlength="10"
+      inputmode="numeric"
+      pattern="[0-9]{10}"
+      required>
+
+    <div class="row-2">
+
+      <div>
+        <label>Date</label>
+        <input
+          type="date"
+          [(ngModel)]="booking.date"
+          name="date"
+          [min]="minDate"
+          required>
+      </div>
+
+      <div>
+        <label>Time</label>
+        <select
+          [(ngModel)]="booking.time"
+          name="time"
+          required>
+
+          <option value="">Select Time</option>
+          <option>10:00 AM</option>
+          <option>12:00 PM</option>
+          <option>02:00 PM</option>
+          <option>04:00 PM</option>
+          <option>06:00 PM</option>
+
+        </select>
+      </div>
+
+    </div>
+
+    <label>Select Design Type</label>
+
+    <!-- GALLERY SELECTED DESIGN -->
+    <div class="selected-design" *ngIf="selectedDesignImage">
+
+      <h4>🌸 Your Selected Mehndi Design</h4>
+
+      <img
+        [src]="getImagePath(selectedDesignImage)"
+        [alt]="booking.design">
+
+      <h3>{{ booking.design }}</h3>
+
+      <p>Category: {{ selectedDesignCategory }}</p>
+
+      <div class="selected-price">
+        Design Price: <b>{{ getPrice() }}</b>
+      </div>
+
+    </div>
+
+    <!-- STATIC DESIGNS -->
+    <div class="design-select">
+
+      <label
+        *ngFor="let d of designs"
+        [class.active]="booking.design === d.name && !selectedDesignImage">
+
+        <input
+          type="radio"
+          name="design"
+          [value]="d.name"
+          [(ngModel)]="booking.design"
+          (change)="selectedDesignImage = '';
+                    selectedDesignPrice = null;
+                    selectedDesignCategory = ''">
+
+        <img
+          [src]="getImagePath(d.img)"
+          [alt]="d.name">
+
+        <b>{{ d.name }}</b>
+
+        <span>{{ d.price }}</span>
+
+      </label>
+
+    </div>
+
+    <label>Address / Location</label>
+
+    <textarea
+      placeholder="Ex. Satara, Maharashtra"
+      rows="2"
+      [(ngModel)]="booking.address"
+      name="address">
+    </textarea>
+
+    <label>Note (Optional)</label>
+
+    <input
+      type="text"
+      placeholder="Ex. Bridal full hand, simple design"
+      [(ngModel)]="booking.note"
+      name="note">
+
+    <button
+      type="submit"
+      class="book-btn"
+      [disabled]="isLoading">
+
+      {{ isLoading ? 'Booking...' : '✅ Confirm Booking' }}
+
+    </button>
+
+    <p class="success" *ngIf="showSuccess">
+      🎉 Booking Successful! We will call you soon.
+    </p>
+
+  </form>
+
+  <!-- RIGHT - SUMMARY -->
+  <div class="book-side">
+
+    <div class="price-box">
+
+      <h3>💰 Price Summary</h3>
+
+      <div class="price-row">
+        <span>Selected Design</span>
+        <b>{{ booking.design || 'Not Selected' }}</b>
+      </div>
+
+      <div class="price-row">
+        <span>Design Price</span>
+        <b>{{ getPrice() }}</b>
+      </div>
+
+      <div class="price-row">
+        <span>Home Service</span>
+        <b>₹{{ homeServiceCharge }}</b>
+      </div>
+
+      <div class="price-row total">
+        <span>Total</span>
+        <b>{{ getTotal() }}</b>
+      </div>
+
+      <p class="offer-text">
+        Use Code <span>MEHANDI20</span> for 20% OFF
+      </p>
+
+    </div>
+
+    <div class="info-box">
+
+      <h3>Why Book With Us?</h3>
+
+      <ul>
+        <li>✅ 100% Natural Mehandi</li>
+        <li>✅ 8+ Years Experience</li>
+        <li>✅ Home Service in Satara</li>
+        <li>✅ Dark Color Guarantee</li>
+        <li>✅ Free Touch-up</li>
+      </ul>
+
+      <p class="call">
+        📞 Need Help? <b>98765 43210</b>
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

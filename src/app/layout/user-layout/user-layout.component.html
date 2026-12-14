@@ -1,0 +1,133 @@
+
+<!-- TOP HEADER -->
+<header class="top-header">
+
+  <div class="top-left">
+
+    <img
+      src="/logo.jpg"
+      alt="Sanyukta Mehandi Atelier Logo"
+      class="main-logo"
+    >
+
+    <div>
+      <h1 class="logo-text">
+        SANYUKTA <span>MEHANDI ATELIER</span>
+      </h1>
+
+      <p class="logo-tagline">
+        Intricate • Traditional • Modern
+      </p>
+    </div>
+
+  </div>
+
+  <div class="top-right">
+
+    <div class="user-pill">
+      👋 Welcome, {{ userName | uppercase }}
+    </div>
+
+  </div>
+
+</header>
+
+<!-- MAIN NAVBAR -->
+<nav class="main-navbar">
+
+  <ul class="nav-links">
+
+    <li>
+      <a
+        routerLink="/user/home"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        🏠 Home
+      </a>
+    </li>
+
+    <li>
+      <a
+        routerLink="/user/select-designs"
+        routerLinkActive="active"
+      >
+        🎨 Select Designs
+      </a>
+    </li>
+
+    <li>
+      <a
+        routerLink="/user/latest-bridal-designs"
+        routerLinkActive="active"
+      >
+        💍 Bridal Designs
+      </a>
+    </li>
+
+    <li>
+      <a
+        routerLink="/user/book-appointment"
+        routerLinkActive="active"
+      >
+        📅 Book Appointment
+      </a>
+    </li>
+
+    <li>
+      <a
+        routerLink="/user/my-previous-orders"
+        routerLinkActive="active"
+      >
+        📦 My Orders
+      </a>
+    </li>
+
+    <li>
+      <a
+        routerLink="/user/feedback"
+        routerLinkActive="active"
+      >
+        ⭐ Feedback
+      </a>
+    </li>
+
+    <li>
+      <a
+        routerLink="/user/contact-us"
+        routerLinkActive="active"
+      >
+        📞 Contact Us
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/logout">
+        🚪 Logout
+      </a>
+    </li>
+
+  </ul>
+
+</nav>
+
+<!-- PAGE CONTENT -->
+<main class="user-content">
+
+  <router-outlet></router-outlet>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <p>
+    ❤️ Sanyukta Mehandi Atelier
+  </p>
+
+  <p class="footer-small">
+    © 2026 All Rights Reserved.
+    Designed with Love in Satara.
+  </p>
+
+</footer>

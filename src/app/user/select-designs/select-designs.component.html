@@ -1,0 +1,24 @@
+<div class="select-header">
+  <p class="select-small">✦ CHOOSE YOUR DESIGN ✦</p>
+  <h2>Select <span>Your Design</span></h2>
+  <p class="select-sub">Select category, choose design, then Book it!</p>
+</div>
+
+<div class="category-tabs">
+  <button *ngFor="let c of categories" 
+          [class.active]="selectedCategory === c"
+          (click)="selectCategory(c)">
+    {{ c }}
+  </button>
+</div>
+
+<div class="design-grid">
+  <div class="design-card" *ngFor="let d of filteredDesigns">
+    <div class="cat-badge">{{ d.category }}</div>
+    <img [src]="d.img" alt="{{ d.name }}" class="design-photo">
+    <h3>{{ d.name }}</h3>
+    <p class="design-price">₹{{ d.price }} onwards</p>
+    <p class="design-rating">❤️ {{ d.likes }} likes</p>
+    <button (click)="bookDesign(d)">Book This Design →</button>
+  </div>
+</div>

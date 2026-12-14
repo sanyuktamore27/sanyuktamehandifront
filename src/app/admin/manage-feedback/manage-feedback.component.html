@@ -1,0 +1,227 @@
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">
+      <span>🌸</span>
+      <h2>Sanyukta</h2>
+      <p>Mehandi Atelier</p>
+    </div>
+
+    <p class="menu-label">MENU</p>
+
+    <nav>
+      <a href="/admin/dashboard">🏠 Dashboard</a>
+      <a href="/admin/manage-appointments">📅 Manage Appointments</a>
+      <a href="/admin/manage-categories">📂 Manage Categories</a>
+      <a href="/admin/manage-designs">🎨 Manage Designs</a>
+      <a href="/admin/manage-enquiries">💬 Manage Enquiries</a>
+      <a href="/admin/manage-feedback" class="active">⭐ Manage Feedback</a>
+      <a href="/admin/manage-pricing">💰 Manage Pricing</a>
+      <a href="/admin/manage-users">👥 Manage Users</a>
+    </nav>
+
+    <div class="profile-card">
+      <img src="me.jpg" alt="admin">
+      <div>
+        <b>Sanyukta Admin</b>
+        <span>admin&#64;sanyukta.com</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <div class="top">
+      <div>
+        <span class="pill">⭐ FEEDBACK & REVIEWS</span>
+        <h1>Manage Feedback</h1>
+        <p>Customers cha prem - {{avgRating}} ★ Average Rating</p>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="quick-links">
+      <a href="/admin/dashboard">🏠 Dashboard</a>
+      <a href="/admin/manage-appointments">📅 Appointments</a>
+      <a href="/admin/manage-categories">📂 Categories</a>
+      <a href="/admin/manage-designs">🎨 Designs</a>
+      <a href="/admin/manage-enquiries">💬 Enquiries</a>
+      <a href="/admin/manage-feedback" class="active">⭐ Feedback</a>
+      <a href="/admin/manage-pricing">💰 Pricing</a>
+      <a href="/admin/manage-users">👥 Users</a>
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    <div class="success-message" *ngIf="successMessage">
+      {{successMessage}}
+    </div>
+
+    <!-- ERROR MESSAGE -->
+    <div class="error-message" *ngIf="errorMessage">
+      {{errorMessage}}
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="stats-row">
+      <div class="mini-card big">
+        ⭐ {{avgRating}}
+        <span>/ 5 Average</span>
+      </div>
+
+      <div class="mini-card">
+        💛 5 Star
+        <b>{{total5}}</b>
+      </div>
+
+      <div class="mini-card green">
+        ✅ Approved
+        <b>{{approvedCount}}</b>
+      </div>
+
+      <div class="mini-card orange">
+        ⏳ Hidden / Pending
+        <b>{{pendingCount}}</b>
+      </div>
+    </div>
+
+    <!-- SEARCH AND FILTER -->
+    <div class="filter-row">
+      <input
+        class="search"
+        [(ngModel)]="search"
+        placeholder="🔍 Name, Email, Message shodha..."
+      >
+
+      <select [(ngModel)]="filterStar">
+        <option value="All">All Ratings</option>
+        <option value="5">5 Star</option>
+        <option value="4">4 Star</option>
+        <option value="3">3 Star</option>
+        <option value="2">2 Star</option>
+        <option value="1">1 Star</option>
+      </select>
+    </div>
+
+    <!-- RATING FILTER CHIPS -->
+    <div class="chips">
+      <button
+        (click)="filterStar='All'"
+        [class.on]="filterStar==='All'">
+        All
+      </button>
+
+      <button
+        (click)="filterStar='5'"
+        [class.on]="filterStar==='5'">
+        ⭐⭐⭐⭐⭐ 5
+      </button>
+
+      <button
+        (click)="filterStar='4'"
+        [class.on]="filterStar==='4'">
+        ⭐⭐⭐⭐ 4
+      </button>
+
+      <button
+        (click)="filterStar='3'"
+        [class.on]="filterStar==='3'">
+        ⭐⭐⭐ 3
+      </button>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading" *ngIf="isLoading">
+      Loading feedback...
+    </div>
+
+    <!-- FEEDBACK CARDS -->
+    <div class="grid" *ngIf="!isLoading">
+
+      <div
+        class="card"
+        *ngFor="let f of filteredList"
+        [class.pending]="!f.isApproved">
+
+        <div class="card-top">
+
+          <div class="avatar">
+            {{f.name.charAt(0).toUpperCase()}}
+          </div>
+
+          <div class="who">
+            <h3>{{f.name}}</h3>
+
+            <p *ngIf="f.email">
+              ✉️ {{f.email}}
+            </p>
+
+            <p>
+              📅
+              {{f.createdAt ? (f.createdAt | date:'dd MMM yyyy') : 'Date unavailable'}}
+            </p>
+          </div>
+
+          <span
+            class="badge"
+            [class.ok]="f.isApproved"
+            [class.pend]="!f.isApproved">
+
+            {{f.isApproved ? '✅ Approved' : '⏳ Hidden'}}
+          </span>
+
+        </div>
+
+        <!-- RATING -->
+        <div class="stars">
+          {{stars(f.rating)}}
+          <b>{{f.rating}}.0</b>
+        </div>
+
+        <!-- MESSAGE -->
+        <div class="msg-box">
+          "{{f.message}}"
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="actions">
+
+          <button
+            class="approve"
+            (click)="approve(f)"
+            *ngIf="!f.isApproved">
+            ✓ Approve
+          </button>
+
+          <button
+            class="hide"
+            (click)="hide(f)"
+            *ngIf="f.isApproved">
+            👁 Hide
+          </button>
+
+          <button
+            class="del"
+            (click)="delete(f)">
+            🗑 Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- EMPTY MESSAGE -->
+    <p
+      class="empty"
+      *ngIf="!isLoading && filteredList.length === 0">
+
+      Kahi feedback sapadla nahi 😔
+
+    </p>
+
+  </div>
+</div>

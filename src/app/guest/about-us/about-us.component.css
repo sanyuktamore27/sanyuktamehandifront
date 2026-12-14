@@ -1,0 +1,14 @@
+.about-page{background:#fff8f5; font-family:sans-serif; color:#2d1a0e; padding-bottom:30px}
+.about-page span{color:#b52a2a}
+.hero{display:flex; gap:40px; max-width:1100px; margin:0 auto; padding:50px 20px; align-items:center}
+.hero-img{flex:1; position:relative} .hero-img img{width:100%; height:460px; object-fit:cover; border-radius:28px; box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.badge{position:absolute; bottom:-18px; right:-18px; background:#fff; padding:14px 18px; border-radius:16px; display:flex; gap:10px; align-items:center; box-shadow:0 10px 25px rgba(0,0,0,.15); border-left:4px solid #b52a2a}
+.badge b{font-size:28px; color:#b52a2a} .badge span{font-size:11px; font-weight:700; line-height:1.2}
+.hero-text{flex:1.2} .tag{background:#2d1a0e; color:#ffcf9d; padding:6px 14px; border-radius:20px; font-size:11px; font-weight:800}
+.hero-text h1{font-size:36px; font-weight:900; line-height:1.15; margin:14px 0} .hero-text h1 span{font-style:italic}
+.hero-text p{color:#6b4a35; font-size:14px; line-height:1.7} .box{margin-top:18px; background:#fff; border:1.5px solid #f5d5c0; padding:16px; border-radius:16px}
+.box h3{margin:0 0 6px; font-size:14px} .box p{margin:0; font-size:13px; color:#7a5a44; line-height:1.6}
+.btns{display:flex; gap:10px; margin-top:16px} .b1{background:#b52a2a; color:#fff; border:none; padding:12px 18px; border-radius:10px; font-weight:800; cursor:pointer} .b2{background:#fff; border:1.5px solid #2d1a0e; padding:12px 18px; border-radius:10px; font-weight:800; cursor:pointer}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; max-width:1100px; margin:30px auto; padding:0 20px} .stats div{background:#2d1a0e; text-align:center; padding:18px; border-radius:16px} .stats h2{margin:0; font-size:22px; color:#ff9a6b} .stats p{margin:4px 0 0; font-size:11px; color:#d6b89e}
+.why{max-width:1100px; margin:40px auto; padding:0 20px} .why h2{text-align:center; font-size:28px; font-weight:900} .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px} .card{background:#fff; border:1.5px solid #f5d5c0; padding:18px; border-radius:16px; text-align:center; transition:.3s} .card:hover{transform:translateY(-5px); border-color:#b52a2a} .ic{width:48px; height:48px; background:#fff0e8; border-radius:12px; display:grid; place-items:center; font-size:22px; margin:0 auto 10px} .card h4{margin:0; font-size:13px; font-weight:800} .card p{margin:6px 0 0; font-size:11px; color:#7a5a44}
+@media(max-width:800px){.hero{flex-direction:column} .hero-img img{height:340px} .hero-text h1{font-size:26px} .stats{grid-template-columns:repeat(2,1fr)} .grid{grid-template-columns:repeat(2,1fr)}}

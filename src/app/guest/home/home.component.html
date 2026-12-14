@@ -1,0 +1,110 @@
+
+<!-- 1. HERO -->
+<div class="home-hero">
+  <p class="hero-sub">✨ Satara's Most Loved Mehndi Artist ✨</p>
+  <h1 class="hero-title">
+    Every Stroke Tells<br>
+    <span>Your Story</span>
+  </h1>
+
+  <div class="hero-btns">
+    <a routerLink="/mehandi-designs" class="btn-dark">View Designs →</a>
+    <a routerLink="/packages" class="btn-light">Book Now</a>
+  </div>
+</div>
+
+<!-- 2. SIGNATURE WORK - DYNAMIC CATEGORIES -->
+<div class="work-section">
+
+  <p class="section-small">✨ OUR SIGNATURE WORK ✨</p>
+  <h2 class="section-title">Handpicked <span>For You</span></h2>
+
+  <p *ngIf="loading">⏳ Categories Loading...</p>
+
+  <p *ngIf="errorMessage">{{errorMessage}}</p>
+
+  <div class="work-row" *ngIf="!loading">
+
+    <div class="work-card" *ngFor="let category of categories">
+
+      <div class="work-img-box">
+
+        <img
+          *ngIf="getCategoryImage(category)"
+          [src]="getCategoryImage(category)"
+          [alt]="category.name"
+          class="work-img">
+
+        <span class="work-tag">
+          {{category.images?.length || 0}} DESIGNS
+        </span>
+
+      </div>
+
+      <div class="work-info">
+
+        <h3>{{category.name}}</h3>
+
+        <p class="work-price">
+          {{category.description}}
+        </p>
+
+        <a
+          [routerLink]="['/mehandi-designs']"
+          [queryParams]="{category: category.code}"
+          class="work-btn">
+          View Designs →
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <p *ngIf="!loading && categories.length === 0">
+    कोणत्याही Categories उपलब्ध नाहीत.
+  </p>
+
+</div>
+
+<!-- 3. WHY CHOOSE ME -->
+<div class="why-section">
+
+  <p class="why-small">✨ WHY CHOOSE ME? ✨</p>
+  <h2 class="why-title">Why Choose <span>Me?</span></h2>
+
+  <div class="why-row">
+
+    <div class="why-card">
+      <div class="why-icon">🌿</div>
+      <h3>100% Natural Henna</h3>
+      <p>Chemical free, dark maroon color</p>
+      <div class="why-line"></div>
+    </div>
+
+    <div class="why-card why-active">
+      <div class="why-badge">MOST LOVED ❤️</div>
+      <div class="why-icon">🏠</div>
+      <h3>Home Service</h3>
+      <p>Satara, Karad, Wai, Phaltan home service</p>
+      <div class="why-line"></div>
+    </div>
+
+    <div class="why-card">
+      <div class="why-icon">👰</div>
+      <h3>1000+ Brides</h3>
+      <p>5+ years experience in bridal mehndi</p>
+      <div class="why-line"></div>
+    </div>
+
+    <div class="why-card">
+      <div class="why-icon">⏰</div>
+      <h3>On Time</h3>
+      <p>On time for your function, no tension</p>
+      <div class="why-line"></div>
+    </div>
+
+  </div>
+
+</div>

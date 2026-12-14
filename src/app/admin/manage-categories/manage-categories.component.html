@@ -1,0 +1,320 @@
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">
+      <span>🌸</span>
+      <h2>Sanyukta</h2>
+      <p>Mehandi Atelier</p>
+    </div>
+
+    <p class="menu-label">MENU</p>
+
+    <nav>
+      <a href="/admin/dashboard">🏠 Dashboard</a>
+      <a href="/admin/manage-appointments">📅 Manage Appointments</a>
+      <a href="/admin/manage-categories" class="active">📂 Manage Categories</a>
+      <a href="/admin/manage-designs">🎨 Manage Designs</a>
+      <a href="/admin/manage-enquiries">💬 Manage Enquiries</a>
+      <a href="/admin/manage-feedback">⭐ Manage Feedback</a>
+      <a href="/admin/manage-pricing">💰 Manage Pricing</a>
+      <a href="/admin/manage-users">👥 Manage Users</a>
+    </nav>
+
+    <div class="profile-card">
+      <img src="me.jpg" alt="admin">
+      <div>
+        <b>Sanyukta Admin</b>
+        <span>admin&#64;sanyukta.com</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- HEADER -->
+    <div class="top">
+      <div>
+        <span class="pill">📂 CATEGORIES</span>
+        <h1>Manage Categories</h1>
+        <p>Total {{categories.length}} categories आहेत</p>
+      </div>
+
+      <button class="add-btn" (click)="openAddForm()">
+        + Add Category
+      </button>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="quick-links">
+      <a href="/admin/dashboard">🏠 Dashboard</a>
+      <a href="/admin/manage-appointments">📅 Appointments</a>
+      <a href="/admin/manage-categories" class="active">📂 Categories</a>
+      <a href="/admin/manage-designs">🎨 Designs</a>
+      <a href="/admin/manage-enquiries">💬 Enquiries</a>
+      <a href="/admin/manage-feedback">⭐ Feedback</a>
+      <a href="/admin/manage-pricing">💰 Pricing</a>
+      <a href="/admin/manage-users">👥 Users</a>
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    <p class="success-message" *ngIf="successMessage">
+      ✅ {{successMessage}}
+    </p>
+
+    <!-- ERROR MESSAGE -->
+    <p class="error-message" *ngIf="errorMessage">
+      ❌ {{errorMessage}}
+    </p>
+
+    <!-- ADD / EDIT FORM -->
+    <div class="add-box" *ngIf="showAdd">
+
+      <h3>
+        {{editingId ? '✏️ Category Update Kara' : '✨ Navin Category Add Kara'}}
+      </h3>
+
+      <div class="form-row">
+
+        <input
+          [(ngModel)]="newName"
+          placeholder="Category Name - ex: Bridal Mehndi">
+
+        <input
+          [(ngModel)]="newCode"
+          placeholder="Category Code - ex: b">
+
+      </div>
+
+      <input
+        class="full"
+        [(ngModel)]="newDesc"
+        placeholder="Category Description liha...">
+
+      <!-- MAIN CATEGORY IMAGE -->
+      <label>Main Category Image Path</label>
+
+      <input
+        class="full"
+        [(ngModel)]="newImage"
+        placeholder="Example: /b.1.jpg">
+
+      <!-- 9 CATEGORY IMAGES -->
+      <label>All 9 Mehndi Design Image Paths</label>
+
+      <textarea
+        class="full"
+        [(ngModel)]="newImages"
+        rows="9"
+        placeholder="/b.1.jpg&#10;/b.2.jpg&#10;/b.3.jpg&#10;/b.4.jpg&#10;/b.5.jpg&#10;/b.6.jpg&#10;/b.7.jpg&#10;/b.8.jpg&#10;/b.9.jpg">
+      </textarea>
+
+      <p class="image-help">
+        प्रत्येक ओळीवर एक Image Path लिहा. एकूण 9 Images टाका.
+      </p>
+
+      <!-- DESIGN PRICES -->
+      <div class="price-section">
+
+        <h3>💰 प्रत्येक Mehndi Design ची किंमत</h3>
+
+        <p class="image-help">
+          प्रत्येक Image च्या क्रमांकानुसार त्याची किंमत रुपये मध्ये टाका.
+        </p>
+
+        <div class="price-grid">
+
+          <div class="price-field">
+            <label>Design 1 Price (₹)</label>
+            <input
+              type="number"
+              min="0"
+              [(ngModel)]="price1"
+              placeholder="उदा. 999">
+          </div>
+
+          <div class="price-field">
+            <label>Design 2 Price (₹)</label>
+            <input
+              type="number"
+              min="0"
+              [(ngModel)]="price2"
+              placeholder="उदा. 1199">
+          </div>
+
+          <div class="price-field">
+            <label>Design 3 Price (₹)</label>
+            <input
+              type="number"
+              min="0"
+              [(ngModel)]="price3"
+              placeholder="उदा. 1499">
+          </div>
+
+          <div class="price-field">
+            <label>Design 4 Price (₹)</label>
+            <input
+              type="number"
+              min="0"
+              [(ngModel)]="price4"
+              placeholder="उदा. 999">
+          </div>
+
+          <div class="price-field">
+            <label>Design 5 Price (₹)</label>
+            <input
+              type="number"
+              min="0"
+              [(ngModel)]="price5"
+              placeholder="उदा. 1299">
+          </div>
+
+          <div class="price-field">
+            <label>Design 6 Price (₹)</label>
+            <input
+              type="number"
+              min="0"
+              [(ngModel)]="price6"
+              placeholder="उदा. 1599">
+          </div>
+
+          <div class="price-field">
+            <label>Design 7 Price (₹)</label>
+            <input
+              type="number"
+              min="0"
+              [(ngModel)]="price7"
+              placeholder="उदा. 1799">
+          </div>
+
+          <div class="price-field">
+            <label>Design 8 Price (₹)</label>
+            <input
+              type="number"
+              min="0"
+              [(ngModel)]="price8"
+              placeholder="उदा. 1999">
+          </div>
+
+          <div class="price-field">
+            <label>Design 9 Price (₹)</label>
+            <input
+              type="number"
+              min="0"
+              [(ngModel)]="price9"
+              placeholder="उदा. 2499">
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="form-btns">
+
+        <button
+          class="save"
+          *ngIf="!editingId"
+          (click)="addCategory()">
+          ✓ Save Category
+        </button>
+
+        <button
+          class="save"
+          *ngIf="editingId"
+          (click)="updateCategory()">
+          ✓ Update Category
+        </button>
+
+        <button
+          class="cancel-btn"
+          (click)="closeForm()">
+          Cancel
+        </button>
+
+      </div>
+    </div>
+
+    <!-- SEARCH -->
+    <input
+      class="search"
+      [(ngModel)]="search"
+      placeholder="🔍 Category shodha...">
+
+    <!-- LOADING -->
+    <p *ngIf="loading">
+      ⏳ Categories Loading...
+    </p>
+
+    <!-- CATEGORY GRID -->
+    <div class="grid" *ngIf="!loading">
+
+      <div class="card" *ngFor="let c of filteredList">
+
+        <div class="card-top">
+
+          <div class="cat-icon">📂</div>
+
+          <span
+            class="badge"
+            [class.off]="!c.isActive">
+            {{c.isActive ? 'Active' : 'Inactive'}}
+          </span>
+
+        </div>
+
+        <h3>{{c.name}}</h3>
+
+        <p class="code">
+          Category Code: <b>{{c.code}}</b>
+        </p>
+
+        <p class="desc">
+          {{c.description || 'No description available'}}
+        </p>
+
+        <div class="meta">
+          <span>🎨 {{c.images?.length || 0}} Mehndi Designs</span>
+          <span>💰 {{c.designPrices?.length || 0}} Prices Set</span>
+
+          <span class="status">
+            {{c.isActive ? 'Visible' : 'Hidden'}}
+          </span>
+        </div>
+
+        <div class="actions">
+
+          <button
+            class="edit-btn"
+            (click)="editCategory(c)">
+            ✏️ Edit
+          </button>
+
+          <button
+            class="toggle"
+            (click)="toggle(c)">
+            {{c.isActive ? '⏸ Hide' : '▶ Show'}}
+          </button>
+
+          <button
+            class="del"
+            (click)="delete(c)">
+            🗑 Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- EMPTY -->
+    <p
+      class="empty"
+      *ngIf="!loading && filteredList.length===0">
+      कोणतीही Category सापडली नाही 😔
+    </p>
+
+  </div>
+</div>

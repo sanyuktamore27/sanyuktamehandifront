@@ -1,0 +1,132 @@
+
+<div class="design-page">
+
+  <h1 class="design-title">
+    Mehndi <span>Designs</span>
+  </h1>
+
+  <!-- CATEGORY FILTER -->
+  <div class="filter-row">
+
+    <button
+      *ngFor="let f of filters"
+      [class.active]="selected === f || selected === getCategoryCode(f)"
+      (click)="setFilter(f)">
+      {{ f }} ({{ getCount(f) }})
+    </button>
+
+    <button routerLink="/user/book-appointment">
+      Book Now
+    </button>
+
+  </div>
+
+  <!-- LOADING -->
+  <p *ngIf="loading">
+    ⏳ Mehndi Designs Loading...
+  </p>
+
+  <!-- ERROR -->
+  <p *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <!-- DESIGN GRID -->
+  <div class="design-grid" *ngIf="!loading">
+
+    <div class="design-card" *ngFor="let d of filtered">
+
+      <div class="img-box">
+
+        <img
+          [src]="d.img"
+          [alt]="d.name"
+          loading="lazy"
+          (click)="openDesign(d)"
+          style="cursor: pointer;">
+
+        <span class="cat-tag">
+          {{ d.category }}
+        </span>
+
+      </div>
+
+      <div class="info">
+
+        <h3>{{ d.name }}</h3>
+
+        <p class="meta">
+          {{ d.category }}
+        </p>
+
+        <!-- DESIGN PRICE -->
+        <h3 class="design-price">
+          ₹{{ d.price }}
+        </h3>
+
+        <button (click)="openDesign(d)">
+          View Details
+        </button>
+
+        <button (click)="openDesign(d)">
+          Book Now
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- NO DESIGNS -->
+  <p
+    class="empty-message"
+    *ngIf="!loading && filtered.length === 0">
+    या Category मध्ये Designs उपलब्ध नाहीत.
+  </p>
+
+  <!-- DESIGN DETAILS POPUP -->
+  <div
+    class="design-modal"
+    *ngIf="selectedDesign"
+    (click)="closeDesign()">
+
+    <div
+      class="modal-content"
+      (click)="$event.stopPropagation()">
+
+      <button
+        class="modal-close"
+        (click)="closeDesign()">
+        ×
+      </button>
+
+      <img
+        class="modal-image"
+        [src]="selectedDesign.img"
+        [alt]="selectedDesign.name">
+
+      <div class="modal-info">
+
+        <h2>{{ selectedDesign.name }}</h2>
+
+        <p>
+          Category: {{ selectedDesign.category }}
+        </p>
+
+        <!-- SELECTED DESIGN PRICE -->
+        <h2 class="design-price">
+          Price: ₹{{ selectedDesign.price }}
+        </h2>
+
+        <button (click)="bookSelectedDesign()">
+          Book Now
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,50 @@
+<section class="mehndi-login">
+    <div class="left-art">
+      <div class="brand">SANYUKTA<br><span>MEHNDI ATELIER</span></div>
+      <h1>Your Bridal<br><em>Mehndi Journey</em><br>Starts Here</h1>
+      <div class="design-card">
+        <img src="assets/mehndi-sample.png" alt="mehndi" onerror="this.style.display='none'">
+        <p>“Intricate • Traditional • Modern”<br>1000+ Happy Brides in Satara</p>
+      </div>
+      <div class="big-mandala">❦</div>
+    </div>
+  
+    <div class="right-form">
+      <div class="card">
+        <h2>Welcome Back 👋</h2>
+        <p class="sub">Login to manage your Mehndi bookings</p>
+  
+        <div class="input-box">
+          <label>Email *</label>
+          <input
+            type="email"
+            placeholder="your@email.com"
+            [(ngModel)]="loginData.email">
+           </div>
+  
+        <div class="input-box pass">
+          <label>Password *</label>
+          <input [type]="showPass ? 'text' : 'password'" placeholder="Enter your password" [(ngModel)]="loginData.password">
+          <i (click)="showPass = !showPass">{{showPass ? '🙈' : '👁️'}}</i>
+        </div>
+  
+        <div class="links">
+          <label><input type="checkbox"> Remember me</label>
+          <a routerLink="/forgot-password">Forgot?</a>
+        </div>
+  
+        <button class="btn-main" (click)="login()" [disabled]="loading">
+          {{ loading ? 'Please wait...' : 'Login Now ❤️' }}
+        </button>
+  
+        <div class="divider"><span>OR CONTINUE WITH</span></div>
+        
+        <div class="social">
+          <button class="s-btn">G Google</button>
+          <button class="s-btn">✆ WhatsApp</button>
+        </div>
+  
+        <div class="bottom">New to Sanyukta? <a routerLink="/register">Create Account & Get 10% OFF</a></div>
+      </div>
+    </div>
+  </section>

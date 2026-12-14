@@ -1,0 +1,206 @@
+
+/* ===== VARTI LOGO ===== */
+.top-header{
+  background:linear-gradient(180deg, #FFF8F0 0%, #FFEEE2 100%);
+  text-align:center;
+  padding:16px 10px 14px 10px;
+}
+
+.main-logo{
+  height:85px;
+  width:85px;
+  object-fit:cover;
+  border-radius:50%;
+  border:3px solid #fff;
+  box-shadow:0 10px 22px rgba(122,30,60,0.22);
+  background:#fff;
+  padding:3px;
+  transition:transform 0.3s ease;
+}
+
+.main-logo:hover{
+  transform:scale(1.06) rotate(-2deg);
+}
+
+.logo-text{
+  margin:8px 0 0 0;
+  font-family:serif;
+  font-size:30px;
+  font-weight:800;
+  color:#7A1E3C;
+  letter-spacing:1px;
+  line-height:1;
+}
+
+.logo-text span{
+  color:#D4A017;
+}
+
+.logo-tagline{
+  margin:4px 0 0 0;
+  font-size:13px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:#888;
+  font-family:serif;
+}
+
+/* ===== NAVBAR ===== */
+.main-navbar{
+  background:#fff;
+  border-top:3px solid #7A1E3C;
+  border-bottom:3px solid #7A1E3C;
+  box-shadow:0 10px 25px rgba(122,30,60,0.12);
+  position:sticky;
+  top:0;
+  z-index:1000;
+  padding:0 15px;
+}
+
+.nav-links{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:36px;
+  list-style:none;
+  margin:0;
+  padding:0;
+  overflow-x:auto;
+  scrollbar-width:none;
+  white-space:nowrap;
+}
+
+.nav-links::-webkit-scrollbar{
+  display:none;
+}
+
+.nav-links li{
+  list-style:none;
+  flex-shrink:0;
+}
+
+/* ===== NORMAL NAV LINKS ===== */
+.nav-links li a{
+  display:block;
+  text-decoration:none !important;
+  color:#111 !important;
+  font-size:22px;
+  font-weight:800;
+  font-family:serif;
+  padding:16px 4px 14px;
+  position:relative;
+  transition:all 0.3s ease;
+  border-bottom:3px solid transparent;
+  background:transparent;
+}
+
+/* ===== HOVER EFFECT ===== */
+.nav-links li a:not(.login-btn):not(.register-btn):hover{
+  color:#7A1E3C !important;
+  transform:translateY(-2px);
+  background:linear-gradient(180deg, #FFF0F5 0%, #fff 100%);
+}
+
+/* ===== UNDERLINE ANIMATION ===== */
+.nav-links li a:not(.login-btn):not(.register-btn)::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:5px;
+  width:0%;
+  height:3px;
+  background:linear-gradient(90deg, #7A1E3C, #FF6B6B, #D4A017);
+  border-radius:10px;
+  transition:width 0.35s ease;
+}
+
+.nav-links li a:not(.login-btn):not(.register-btn):hover::after{
+  width:100%;
+}
+
+/* ===== ACTIVE PAGE ===== */
+.nav-links li a.active:not(.login-btn):not(.register-btn){
+  color:#7A1E3C !important;
+  font-weight:900;
+  border-bottom:3px solid #7A1E3C !important;
+  background:linear-gradient(180deg, #FFF0F5 0%, #fff 100%);
+}
+
+.nav-links li a.active:not(.login-btn):not(.register-btn)::after{
+  width:100%;
+  background:#7A1E3C;
+  box-shadow:0 2px 8px rgba(122,30,60,0.3);
+}
+
+/* ===== FOCUS ===== */
+.nav-links li a:focus{
+  outline:none;
+  box-shadow:none;
+}
+
+/* ===== REGISTER BUTTON ===== */
+.nav-links li a.register-btn{
+  color:#7A1E3C !important;
+  border:2px solid #7A1E3C !important;
+  padding:9px 24px !important;
+  border-radius:30px !important;
+  background:#fff !important;
+}
+
+.nav-links li a.register-btn::after{
+  display:none;
+}
+
+.nav-links li a.register-btn:hover,
+.nav-links li a.register-btn.active{
+  background:#7A1E3C !important;
+  color:#fff !important;
+  transform:translateY(-2px);
+}
+
+/* ===== LOGIN BUTTON ===== */
+.nav-links li a.login-btn{
+  background:#111 !important;
+  color:#fff !important;
+  padding:11px 28px !important;
+  border-radius:30px !important;
+  border:none !important;
+  box-shadow:0 10px 20px rgba(0,0,0,0.28) !important;
+}
+
+.nav-links li a.login-btn::after{
+  display:none;
+}
+
+.nav-links li a.login-btn:hover,
+.nav-links li a.login-btn.active{
+  background:#7A1E3C !important;
+  transform:scale(1.07);
+  color:#fff !important;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media(max-width:768px){
+
+  .nav-links{
+    justify-content:flex-start;
+    gap:24px;
+  }
+
+  .nav-links li a{
+    font-size:17px;
+  }
+
+  .main-logo{
+    height:68px;
+    width:68px;
+  }
+
+  .logo-text{
+    font-size:24px;
+  }
+
+  .logo-tagline{
+    font-size:11px;
+  }
+}

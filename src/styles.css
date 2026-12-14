@@ -1,0 +1,26 @@
+
+/* GLOBAL NAVBAR ACTIVE EFFECT */
+
+a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  
+  /* Mouse Hover */
+  a:hover {
+    color: #8b1e45 !important;
+    text-decoration: underline;
+    text-decoration-color: #8b1e45;
+    text-underline-offset: 6px;
+  }
+  
+  /* Selected Page */
+  .active-link {
+    color: #8b1e45 !important;
+    font-weight: 700 !important;
+    text-decoration: underline !important;
+    text-decoration-color: #8b1e45 !important;
+    text-decoration-thickness: 3px !important;
+    text-underline-offset: 7px !important;
+  }
+  

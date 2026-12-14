@@ -1,0 +1,29 @@
+<div class="select-header">
+    <p class="select-small">✦ LATEST COLLECTION 2026 ✦</p>
+    <h2>Latest <span>Bridal Designs</span></h2>
+    <p class="select-sub">New Trending Bridal Mehndi - Satara's Most Loved Artist</p>
+  </div>
+  
+  <div class="category-tabs">
+    <button *ngFor="let c of categories" 
+            [class.active]="selectedCategory === c"
+            (click)="selectCategory(c)">
+      {{ c }}
+    </button>
+  </div>
+  
+  <div class="design-grid">
+    <div class="design-card" *ngFor="let d of filteredDesigns">
+      <div class="cat-badge">{{ d.category }}</div>
+      <div class="tag-badge" *ngIf="d.tag">{{ d.tag }}</div>
+      <img [src]="d.img" alt="{{ d.name }}" class="design-photo">
+      <div class="card-body">
+        <h3>{{ d.name }}</h3>
+        <div class="price-row">
+          <p class="design-price">₹{{ d.price }} <span>onwards</span></p>
+          <p class="design-rating">❤️ {{ d.likes }}</p>
+        </div>
+        <button (click)="bookDesign(d)">Book This Design →</button>
+      </div>
+    </div>
+  </div>

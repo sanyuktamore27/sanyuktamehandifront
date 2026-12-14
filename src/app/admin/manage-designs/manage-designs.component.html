@@ -1,0 +1,241 @@
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">
+      <span>🌸</span>
+      <h2>Sanyukta</h2>
+      <p>Mehandi Atelier</p>
+    </div>
+
+    <p class="menu-label">MENU</p>
+
+    <nav>
+      <a href="/admin/dashboard">🏠 Dashboard</a>
+      <a href="/admin/manage-appointments">📅 Manage Appointments <span class="count">24</span></a>
+      <a href="/admin/manage-categories">📂 Manage Categories</a>
+      <a href="/admin/manage-designs" class="active">🎨 Manage Designs</a>
+      <a href="/admin/manage-enquiries">💬 Manage Enquiries</a>
+      <a href="/admin/manage-feedback">⭐ Manage Feedback</a>
+      <a href="/admin/manage-pricing">💰 Manage Pricing</a>
+      <a href="/admin/manage-users">👥 Manage Users</a>
+    </nav>
+
+    <div class="profile-card">
+      <img src="me.jpg" alt="admin">
+      <div>
+        <b>Sanyukta Admin</b>
+        <span>admin&#64;sanyukta.com</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <div class="top">
+      <div>
+        <span class="pill">🎨 DESIGNS GALLERY</span>
+        <h1>Manage Designs</h1>
+        <p>Total {{designs.length}} designs ahet</p>
+      </div>
+
+      <button class="add-btn" (click)="openAddForm()">
+        + Add Design
+      </button>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="quick-links">
+      <a href="/admin/dashboard">🏠 Dashboard</a>
+      <a href="/admin/manage-appointments">📅 Appointments</a>
+      <a href="/admin/manage-categories">📂 Categories</a>
+      <a href="/admin/manage-designs" class="active">🎨 Designs</a>
+      <a href="/admin/manage-enquiries">💬 Enquiries</a>
+      <a href="/admin/manage-feedback">⭐ Feedback</a>
+      <a href="/admin/manage-pricing">💰 Pricing</a>
+      <a href="/admin/manage-users">👥 Users</a>
+    </div>
+
+    <!-- ADD / EDIT FORM -->
+    <div class="add-box" *ngIf="showAdd">
+
+      <h3>
+        {{isEditing ? '✏️ Edit Design' : '✨ Navin Design Add Kara'}}
+      </h3>
+
+      <div class="form-row">
+
+        <input
+          type="text"
+          [(ngModel)]="newName"
+          placeholder="Design Name - ex: Royal Bridal">
+
+        <select [(ngModel)]="newCat">
+          <option
+            *ngFor="let c of categories"
+            [value]="c"
+            [hidden]="c === 'All'">
+            {{c}}
+          </option>
+        </select>
+
+        <input
+          type="number"
+          [(ngModel)]="newPrice"
+          placeholder="Price - ex: 5000"
+          min="0">
+
+        <input
+          type="text"
+          [(ngModel)]="newImg"
+          placeholder="Image URL - ex: /b.1.jpg">
+
+      </div>
+
+      <div class="form-btns">
+
+        <button
+          class="save"
+          (click)="isEditing ? updateDesign() : addDesign()"
+          [disabled]="isSaving">
+
+          {{isSaving ? 'Saving...' : (isEditing ? '✓ Update Design' : '✓ Save Design')}}
+
+        </button>
+
+        <button
+          class="cancel-btn"
+          (click)="closeForm()">
+          Cancel
+        </button>
+
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <p *ngIf="isLoading">
+      Designs loading...
+    </p>
+
+    <!-- ERROR -->
+    <p *ngIf="errorMessage" class="empty">
+      {{errorMessage}}
+    </p>
+
+    <!-- FILTER -->
+    <div class="filter-row">
+
+      <input
+        class="search"
+        [(ngModel)]="search"
+        placeholder="🔍 Design shodha...">
+
+      <select [(ngModel)]="filterCat">
+        <option *ngFor="let c of categories" [value]="c">
+          {{c}}
+        </option>
+      </select>
+
+    </div>
+
+    <!-- CATEGORY CHIPS -->
+    <div class="chips">
+
+      <button
+        *ngFor="let c of categories"
+        (click)="filterCat=c"
+        [class.on]="filterCat===c">
+        {{c}}
+      </button>
+
+    </div>
+
+    <!-- DESIGNS GRID -->
+    <div class="grid">
+
+      <div class="card" *ngFor="let d of filteredList">
+
+        <div class="img-box">
+
+          <!-- DESIGN IMAGE -->
+          <img
+            [src]="'http://localhost:4200' + d.img"
+            [alt]="d.name"
+            (error)="$any($event.target).src = '/logo.png'">
+
+          <span class="cat-tag">
+            {{d.cat}}
+          </span>
+
+          <span
+            class="badge"
+            [class.off]="!d.active">
+
+            {{d.active ? '● Active' : '○ Hidden'}}
+
+          </span>
+
+          <button class="heart" (click)="like(d)">
+            ❤ {{d.likes || 0}}
+          </button>
+
+        </div>
+
+        <div class="card-body">
+
+          <h3>{{d.name}}</h3>
+
+          <div class="meta">
+            <span class="price">
+              ₹{{d.price}}
+            </span>
+
+            <span class="likes">
+              ❤ {{d.likes || 0}} likes
+            </span>
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <div class="actions">
+
+            <button
+              class="toggle"
+              (click)="toggle(d)">
+
+              {{d.active ? '⏸ Hide' : '▶ Show'}}
+
+            </button>
+
+            <button
+              class="edit-btn"
+              (click)="editDesign(d)">
+
+              ✏️ Edit
+
+            </button>
+
+            <button
+              class="del"
+              (click)="delete(d)">
+
+              🗑 Delete
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- EMPTY MESSAGE -->
+    <p class="empty" *ngIf="!isLoading && filteredList.length === 0">
+      Kahi design sapadla nahi 😔
+    </p>
+
+  </div>
+</div>
