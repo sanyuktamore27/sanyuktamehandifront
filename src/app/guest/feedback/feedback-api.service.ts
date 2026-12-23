@@ -14,7 +14,7 @@ export interface Feedback {
 
 @Injectable({ providedIn: 'root' })
 export class FeedbackApiService {
-  private readonly apiUrl = 'http://localhost:3000/api/feedback';
+  private readonly apiUrl = 'https://sanyuktamehandiback.onrender.com/api/feedback';
 
   constructor(private http: HttpClient) {}
 
@@ -24,6 +24,5 @@ export class FeedbackApiService {
 
   addFeedback(data: Omit<Feedback, '_id' | 'createdAt'>): Observable<Feedback> {
     return this.http.post<Feedback>(this.apiUrl, data);
-    
   }
 }
